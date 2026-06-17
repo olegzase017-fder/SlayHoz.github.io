@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инструментарий - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-left">
+                <a href="index.html" class="logo">ЛесХоз</a>
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Переключить тему">
+                    <span class="theme-icon theme-icon-sun">☀️</span>
+                    <span class="theme-icon theme-icon-moon">🌙</span>
+                </button>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">🏠 Главная</a></li>
+                <li class="nav-item">
+                    <a href="knowledge-base.html" class="nav-link">📚 Инструкции</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="knowledge-base.html" class="dropdown-item">Все категории</a></li>
+                        <li><a href="knowledge-base.html#safety" class="dropdown-item">Техника безопасности</a></li>
+                        <li><a href="knowledge-base.html#tools" class="dropdown-item">Работа с инструментами</a></li>
+                        <li><a href="knowledge-base.html#reforestation" class="dropdown-item">Лесовосстановление</a></li>
+                        <li><a href="knowledge-base.html#ecology" class="dropdown-item">Экология</a></li>
+                        <li><a href="knowledge-base.html#interactive" class="dropdown-item">Интерактивные инструкции</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">👤 Личный кабинет</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html" class="dropdown-item">Профиль</a></li>
+                        <li><a href="profile-schedule.html" class="dropdown-item">График смен</a></li>
+                        <li><a href="profile-achievements.html" class="dropdown-item">Достижения</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="tools.html" class="nav-link active">🛠️ Инструментарий</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="tools-registries.html" class="dropdown-item">Внутренние реестры</a></li>
+                        <li><a href="tools-documents.html" class="dropdown-item">Документы</a></li>
+                        <li><a href="tools-reports.html" class="dropdown-item">Отчеты</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="database.html" class="nav-link">🗄️ База данных</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="database.html" class="dropdown-item">Обзор</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <h1 class="mb-xl">Инструментарий</h1>
+            <p class="text-secondary text-large mb-xl">Рабочие инструменты и внутренние реестры компании</p>
+
+            <div class="grid grid-2">
+                <a href="tools-registries.html" class="card card-hover" style="text-decoration: none; color: inherit;">
+                    <h3 style="font-size: 48px; margin-bottom: var(--spacing-sm);">📋</h3>
+                    <h3 class="mb-sm">Внутренние реестры</h3>
+                    <p class="text-secondary">
+                        Реестры сотрудников, оборудования, участков и проектов. 
+                        Централизованная база данных компании.
+                    </p>
+                    <div class="flex gap-sm mt-md">
+                        <span class="badge">Сотрудники</span>
+                        <span class="badge">Оборудование</span>
+                        <span class="badge">Участки</span>
+                    </div>
+                </a>
+
+                <a href="tools-documents.html" class="card card-hover" style="text-decoration: none; color: inherit;">
+                    <h3 style="font-size: 48px; margin-bottom: var(--spacing-sm);">📄</h3>
+                    <h3 class="mb-sm">Документы</h3>
+                    <p class="text-secondary">
+                        Хранилище документов, шаблоны и архив. Управление корпоративной документацией.
+                    </p>
+                    <div class="flex gap-sm mt-md">
+                        <span class="badge">234 документа</span>
+                        <span class="badge">12 шаблонов</span>
+                    </div>
+                </a>
+
+                <a href="tools-reports.html" class="card card-hover" style="text-decoration: none; color: inherit;">
+                    <h3 style="font-size: 48px; margin-bottom: var(--spacing-sm);">📊</h3>
+                    <h3 class="mb-sm">Отчеты</h3>
+                    <p class="text-secondary">
+                        Операционные, аналитические и финансовые отчеты. 
+                        Генерация и экспорт данных.
+                    </p>
+                    <div class="flex gap-sm mt-md">
+                        <span class="badge">Операционные</span>
+                        <span class="badge">Аналитические</span>
+                    </div>
+                </a>
+
+                <a href="database.html" class="card card-hover" style="text-decoration: none; color: inherit;">
+                    <h3 style="font-size: 48px; margin-bottom: var(--spacing-sm);">🗄️</h3>
+                    <h3 class="mb-sm">База данных</h3>
+                    <p class="text-secondary">
+                        Обзор таблиц Supabase, статус подключения и прямой доступ к реестрам данных.
+                    </p>
+                    <div class="flex gap-sm mt-md">
+                        <span class="badge">PostgreSQL</span>
+                        <span class="badge">Supabase</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

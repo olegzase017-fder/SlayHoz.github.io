@@ -1,0 +1,209 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реестр сотрудников - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-left">
+                <a href="index.html" class="logo">ЛесХоз</a>
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Переключить тему">
+                    <span class="theme-icon theme-icon-sun">☀️</span>
+                    <span class="theme-icon theme-icon-moon">🌙</span>
+                </button>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">🏠 Главная</a></li>
+                <li class="nav-item">
+                    <a href="knowledge-base.html" class="nav-link">📚 Инструкции</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="knowledge-base.html" class="dropdown-item">Все категории</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">👤 Личный кабинет</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html" class="dropdown-item">Профиль</a></li>
+                        <li><a href="profile-schedule.html" class="dropdown-item">График смен</a></li>
+                        <li><a href="profile-achievements.html" class="dropdown-item">Достижения</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="tools.html" class="nav-link active">🛠️ Инструментарий</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="tools-registries.html" class="dropdown-item active">Внутренние реестры</a></li>
+                        <li><a href="tools-documents.html" class="dropdown-item">Документы</a></li>
+                        <li><a href="tools-reports.html" class="dropdown-item">Отчеты</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="database.html" class="nav-link">🗄️ База данных</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="database.html" class="dropdown-item">Обзор</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section" id="employeesRegistryPage">
+        <div class="container">
+            <a href="tools-registries.html" class="registry-back">← Внутренние реестры</a>
+
+            <div class="flex flex-between mb-xl flex-wrap gap-md">
+                <div>
+                    <h1>Реестр сотрудников</h1>
+                    <p class="text-secondary">Полный список сотрудников с контактами, должностями и отделами</p>
+                </div>
+                <div class="flex gap-sm flex-wrap">
+                    <input type="text" class="form-input registry-search" id="employeesSearch" placeholder="Поиск по ФИО, email, отделу..." aria-label="Поиск сотрудников">
+                    <button type="button" class="btn btn-primary" id="employeesAddBtn">Добавить сотрудника</button>
+                </div>
+            </div>
+
+            <div class="grid grid-4 mb-lg" id="employeesStats">
+                <div class="card text-center registry-stat-card" data-stat="total">
+                    <p class="text-caption mb-xs">Всего</p>
+                    <h3 id="statTotal">0</h3>
+                    <p class="text-secondary text-small">сотрудников</p>
+                </div>
+                <div class="card text-center registry-stat-card" data-stat="forestry">
+                    <p class="text-caption mb-xs">Лесное хозяйство</p>
+                    <h3 id="statForestry">0</h3>
+                    <p class="text-secondary text-small">человек</p>
+                </div>
+                <div class="card text-center registry-stat-card" data-stat="ecology">
+                    <p class="text-caption mb-xs">Экология</p>
+                    <h3 id="statEcology">0</h3>
+                    <p class="text-secondary text-small">человек</p>
+                </div>
+                <div class="card text-center registry-stat-card" data-stat="administration">
+                    <p class="text-caption mb-xs">Администрация</p>
+                    <h3 id="statAdministration">0</h3>
+                    <p class="text-secondary text-small">человек</p>
+                </div>
+            </div>
+
+            <div class="card mb-lg">
+                <div class="flex gap-md flex-wrap" id="employeesFilters">
+                    <button type="button" class="btn btn-ghost active-filter" data-department="all">Все отделы</button>
+                    <button type="button" class="btn btn-ghost" data-department="forestry">Лесное хозяйство</button>
+                    <button type="button" class="btn btn-ghost" data-department="ecology">Экология</button>
+                    <button type="button" class="btn btn-ghost" data-department="reforestation">Лесовосстановление</button>
+                    <button type="button" class="btn btn-ghost" data-department="administration">Администрация</button>
+                    <button type="button" class="btn btn-ghost" data-department="safety">Техника безопасности</button>
+                </div>
+            </div>
+
+            <div class="registry-carousel-wrapper" id="employeesCarouselWrapper">
+                <button type="button" class="registry-carousel-btn registry-carousel-btn-prev" id="employeesCarouselPrev" aria-label="Предыдущие карточки">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div class="registry-carousel-viewport" id="employeesCarouselViewport">
+                    <div class="registry-carousel-track" id="employeesRegistryGrid"></div>
+                </div>
+                <button type="button" class="registry-carousel-btn registry-carousel-btn-next" id="employeesCarouselNext" aria-label="Следующие карточки">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+            <div class="registry-carousel-indicators" id="employeesCarouselIndicators" aria-hidden="true"></div>
+            <p class="text-caption text-center mt-lg" id="employeesEmpty" style="display: none;">Сотрудники не найдены. Измените поиск или фильтр.</p>
+            <p class="text-caption text-center mt-md" id="employeesCountLabel"></p>
+        </div>
+    </section>
+
+    <!-- Карточка сотрудника -->
+    <div class="modal modal--macos" id="employeeDetailModal" role="dialog" aria-modal="true" aria-labelledby="employeeDetailTitle" aria-hidden="true">
+        <div class="modal-content employee-detail-modal">
+            <button type="button" class="modal-close day-info-close" id="employeeDetailClose" aria-label="Закрыть">&times;</button>
+            <div class="employee-detail-header">
+                <img class="employee-detail-photo" id="employeeDetailPhoto" src="" alt="" width="120" height="120">
+                <div>
+                    <h2 id="employeeDetailTitle"></h2>
+                    <p class="text-secondary" id="employeeDetailPosition"></p>
+                    <span class="badge badge-primary mt-sm" id="employeeDetailStatus"></span>
+                </div>
+            </div>
+            <div class="employee-detail-grid mb-lg">
+                <div><span class="text-caption">Отдел</span><p id="employeeDetailDepartment"></p></div>
+                <div><span class="text-caption">Табельный №</span><p id="employeeDetailNumber"></p></div>
+                <div><span class="text-caption">Email</span><p id="employeeDetailEmail"></p></div>
+                <div><span class="text-caption">Телефон</span><p id="employeeDetailPhone"></p></div>
+                <div><span class="text-caption">Дата приёма</span><p id="employeeDetailHire"></p></div>
+                <div><span class="text-caption">Участок</span><p id="employeeDetailSite"></p></div>
+            </div>
+            <p class="text-secondary mb-lg" id="employeeDetailBio"></p>
+            <div class="flex gap-sm flex-wrap">
+                <a href="profile.html" class="btn btn-primary" id="employeeDetailProfileLink">Открыть профиль</a>
+                <button type="button" class="btn btn-secondary" id="employeeDetailCloseBtn">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Добавить сотрудника -->
+    <div class="modal modal--macos" id="employeeAddModal" role="dialog" aria-modal="true" aria-labelledby="employeeAddTitle" aria-hidden="true">
+        <div class="modal-content employee-add-modal">
+            <button type="button" class="modal-close day-info-close" id="employeeAddClose" aria-label="Закрыть">&times;</button>
+            <h2 id="employeeAddTitle" class="mb-lg">Добавить сотрудника</h2>
+            <form id="employeeAddForm">
+                <div class="grid grid-2 gap-md">
+                    <div class="form-group">
+                        <label class="form-label" for="addLastName">Фамилия</label>
+                        <input type="text" class="form-input" id="addLastName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addFirstName">Имя</label>
+                        <input type="text" class="form-input" id="addFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addMiddleName">Отчество</label>
+                        <input type="text" class="form-input" id="addMiddleName">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addPosition">Должность</label>
+                        <input type="text" class="form-input" id="addPosition" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addDepartment">Отдел</label>
+                        <select class="form-input" id="addDepartment" required>
+                            <option value="forestry">Лесное хозяйство</option>
+                            <option value="ecology">Экология</option>
+                            <option value="reforestation">Лесовосстановление</option>
+                            <option value="administration">Администрация</option>
+                            <option value="safety">Техника безопасности</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addEmail">Email</label>
+                        <input type="email" class="form-input" id="addEmail" required placeholder="name@leshoz.ru">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addPhone">Телефон</label>
+                        <input type="tel" class="form-input" id="addPhone" required placeholder="+7 (999) 000-00-00">
+                    </div>
+                    <div class="form-group col-span-2">
+                        <label class="form-label" for="addPhotoUrl">URL фото (необязательно)</label>
+                        <input type="text" class="form-input" id="addPhotoUrl" placeholder="https://...">
+                    </div>
+                </div>
+                <div class="flex gap-sm flex-wrap mt-lg">
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                    <button type="button" class="btn btn-secondary" id="employeeAddCancel">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

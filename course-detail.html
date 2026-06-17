@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курс - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="day-mode">
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-left">
+                <a href="index.html" class="logo">ЛесХоз</a>
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Переключить тему">
+                    <span class="theme-icon theme-icon-sun">☀️</span>
+                    <span class="theme-icon theme-icon-moon">🌙</span>
+                </button>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">🏠 Главная</a></li>
+                <li class="nav-item">
+                    <a href="knowledge-base.html" class="nav-link">📚 Инструкции</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="learning-center.html" class="dropdown-item active">Учебный центр</a></li>
+                        <li><a href="knowledge-base.html" class="dropdown-item">Все категории</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">👤 Личный кабинет</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html" class="dropdown-item">Профиль</a></li>
+                        <li><a href="profile-schedule.html" class="dropdown-item">График смен</a></li>
+                        <li><a href="profile-achievements.html" class="dropdown-item">Достижения</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="tools.html" class="nav-link">🛠️ Инструментарий</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="tools-registries.html" class="dropdown-item">Внутренние реестры</a></li>
+                        <li><a href="tools-documents.html" class="dropdown-item">Документы</a></li>
+                        <li><a href="tools-reports.html" class="dropdown-item">Отчеты</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="database.html" class="nav-link">🗄️ База данных</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="database.html" class="dropdown-item">Обзор</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <a href="learning-center.html" class="learning-back">← Учебный центр</a>
+
+            <div class="card liquid-glass-card" id="courseDetailCard">
+                <div class="flex gap-md mb-lg flex-wrap align-items-center">
+                    <span id="courseIcon" style="font-size: 64px;" aria-hidden="true">📚</span>
+                    <div>
+                        <h1 id="courseTitle" class="mb-sm">Загрузка курса...</h1>
+                        <div class="flex gap-sm flex-wrap" id="courseMeta"></div>
+                    </div>
+                </div>
+                <p class="text-secondary mb-md" id="courseDescription"></p>
+                <div class="course-about-box mb-lg" id="courseAbout"></div>
+                <div class="course-progress mb-lg">
+                    <div class="course-progress-header">
+                        <span class="progress-text" id="courseProgressText"></span>
+                        <span class="course-progress-pct" id="courseProgressPct">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="courseProgressFill" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <h3 class="mb-md">Программа курса</h3>
+                <div class="course-modules-list mb-xl" id="courseModules"></div>
+                <div class="flex gap-md flex-wrap align-items-center">
+                    <button type="button" class="btn btn-primary btn-large" id="courseStartBtn">Начать обучение</button>
+                    <button type="button" class="btn btn-success btn-large" id="courseFinishBtn" style="display:none;">Завершить курс</button>
+                    <a href="learning-center.html" class="btn btn-secondary btn-large">Все курсы</a>
+                </div>
+                <p class="text-caption text-secondary mt-md" id="courseFinishHint"></p>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="course-content.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Внутренние реестры - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="index.html" class="logo">ЛесХоз</a>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">🏠 Главная</a></li>
+                <li class="nav-item">
+                    <a href="knowledge-base.html" class="nav-link">📚 Инструкции</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="knowledge-base.html" class="dropdown-item">Все категории</a></li>
+                        <li><a href="knowledge-base.html#safety" class="dropdown-item">Техника безопасности</a></li>
+                        <li><a href="knowledge-base.html#tools" class="dropdown-item">Работа с инструментами</a></li>
+                        <li><a href="knowledge-base.html#reforestation" class="dropdown-item">Лесовосстановление</a></li>
+                        <li><a href="knowledge-base.html#ecology" class="dropdown-item">Экология</a></li>
+                        <li><a href="knowledge-base.html#interactive" class="dropdown-item">Интерактивные инструкции</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">👤 Личный кабинет</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html" class="dropdown-item">Профиль</a></li>
+                        <li><a href="profile-schedule.html" class="dropdown-item">График смен</a></li>
+                        <li><a href="profile-achievements.html" class="dropdown-item">Достижения</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="tools.html" class="nav-link active">🛠️ Инструментарий</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="tools-registries.html" class="dropdown-item active">Внутренние реестры</a></li>
+                        <li><a href="tools-documents.html" class="dropdown-item">Документы</a></li>
+                        <li><a href="tools-reports.html" class="dropdown-item">Отчеты</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="database.html" class="nav-link">🗄️ База данных</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="database.html" class="dropdown-item">Обзор</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <h1 class="mb-xl">Внутренние реестры</h1>
+            <p class="text-secondary mb-xl">Централизованные реестры компании</p>
+
+            <div class="grid grid-4" id="registryHubGrid">
+                <a href="registry-employees.html" class="card card-hover registry-hub-card" style="text-decoration: none; color: inherit;">
+                    <h3 style="font-size: 48px; margin-bottom: var(--spacing-sm);">👥</h3>
+                    <h3 class="mb-sm">Реестр сотрудников</h3>
+                    <p class="text-secondary mb-md">
+                        Полный список сотрудников компании с контактной информацией, 
+                        должностями и отделами.
+                    </p>
+                    <span class="badge badge-primary">45 сотрудников</span>
+                </a>
+
+                <a href="registry-equipment.html" class="card card-hover registry-hub-card" style="text-decoration: none; color: inherit;">
+                    <h3 style="font-size: 48px; margin-bottom: var(--spacing-sm);">🔧</h3>
+                    <h3 class="mb-sm">Реестр оборудования</h3>
+                    <p class="text-secondary mb-md">
+                        Учет всего оборудования компании: инструменты, техника, 
+                        инвентарь с характеристиками и статусом.
+                    </p>
+                    <span class="badge badge-primary">234 единицы</span>
+                </a>
+
+                <a href="registry-plots.html" class="card card-hover registry-hub-card" style="text-decoration: none; color: inherit;">
+                    <h3 style="font-size: 48px; margin-bottom: var(--spacing-sm);">🌲</h3>
+                    <h3 class="mb-sm">Реестр участков</h3>
+                    <p class="text-secondary mb-md">
+                        Информация о лесных участках: местоположение, площадь, 
+                        состояние, ответственные лица.
+                    </p>
+                    <span class="badge badge-primary">28 участков</span>
+                </a>
+
+                <a href="registry-projects.html" class="card card-hover registry-hub-card" style="text-decoration: none; color: inherit;">
+                    <h3 style="font-size: 48px; margin-bottom: var(--spacing-sm);">📋</h3>
+                    <h3 class="mb-sm">Реестр проектов</h3>
+                    <p class="text-secondary mb-md">
+                        Все текущие и завершенные проекты компании с описанием, 
+                        сроками и участниками.
+                    </p>
+                    <span class="badge badge-primary">12 проектов</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.registry-hub-card').forEach(function(card) {
+                var url = card.getAttribute('href');
+                if (!url || url === '#') return;
+                card.addEventListener('click', function(e) {
+                    if (e.defaultPrevented) return;
+                    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    window.location.assign(url);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

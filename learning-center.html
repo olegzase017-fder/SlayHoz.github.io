@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учебный центр - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="day-mode learning-page">
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-left">
+                <a href="index.html" class="logo">ЛесХоз</a>
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Переключить тему">
+                    <span class="theme-icon theme-icon-sun">☀️</span>
+                    <span class="theme-icon theme-icon-moon">🌙</span>
+                </button>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">🏠 Главная</a></li>
+                <li class="nav-item">
+                    <a href="knowledge-base.html" class="nav-link">📚 Инструкции</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="knowledge-base.html" class="dropdown-item">Все категории</a></li>
+                        <li><a href="learning-center.html" class="dropdown-item active">Учебный центр</a></li>
+                        <li><a href="knowledge-base.html#safety" class="dropdown-item">Техника безопасности</a></li>
+                        <li><a href="knowledge-base.html#tools" class="dropdown-item">Работа с инструментами</a></li>
+                        <li><a href="knowledge-base.html#reforestation" class="dropdown-item">Лесовосстановление</a></li>
+                        <li><a href="knowledge-base.html#ecology" class="dropdown-item">Экология</a></li>
+                        <li><a href="knowledge-base.html#interactive" class="dropdown-item">Интерактивные инструкции</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">👤 Личный кабинет</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html" class="dropdown-item">Профиль</a></li>
+                        <li><a href="profile-schedule.html" class="dropdown-item">График смен</a></li>
+                        <li><a href="profile-achievements.html" class="dropdown-item">Достижения</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="tools.html" class="nav-link">🛠️ Инструментарий</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="tools-registries.html" class="dropdown-item">Внутренние реестры</a></li>
+                        <li><a href="tools-documents.html" class="dropdown-item">Документы</a></li>
+                        <li><a href="tools-reports.html" class="dropdown-item">Отчеты</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="database.html" class="nav-link">🗄️ База данных</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="database.html" class="dropdown-item">Обзор</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero секция -->
+    <section class="section-hero learning-hero">
+        <div class="container">
+            <h1 class="hero-title fade-in hero-title-row">Учебный центр <span class="filter-beta hero-beta">DEMO</span></h1>
+            <p class="text-large fade-in" style="animation-delay: 0.1s;">
+                Профессиональное обучение и развитие навыков для сотрудников ЛесХоз
+            </p>
+        </div>
+    </section>
+
+    <!-- Фильтры и поиск -->
+    <section class="section">
+        <div class="container">
+            <div class="learning-filters">
+                <div class="filter-group">
+                    <input type="text" class="form-input learning-search" id="learningSearch" placeholder="Поиск курсов..." aria-label="Поиск курсов">
+                </div>
+                <div class="filter-buttons" id="learningFilterButtons">
+                    <button type="button" class="btn btn-ghost active-filter" data-filter="all">Все курсы <span class="filter-beta">DEMO</span></button>
+                    <button type="button" class="btn btn-ghost" data-filter="safety">Техника безопасности <span class="filter-beta">DEMO</span></button>
+                    <button type="button" class="btn btn-ghost" data-filter="tools">Инструменты <span class="filter-beta">DEMO</span></button>
+                    <button type="button" class="btn btn-ghost" data-filter="ecology">Экология <span class="filter-beta">DEMO</span></button>
+                    <button type="button" class="btn btn-ghost" data-filter="reforestation">Лесовосстановление <span class="filter-beta">DEMO</span></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Сетка курсов -->
+    <section class="section learning-courses">
+        <div class="container">
+            <div class="courses-grid" id="coursesGrid"></div>
+            <p class="text-caption text-center mt-lg" id="coursesEmptyState" style="display: none;">Курсы не найдены. Попробуйте другой запрос или фильтр.</p>
+        </div>
+    </section>
+
+    <!-- Статистика обучения -->
+    <section class="section" style="background: transparent;">
+        <div class="container">
+            <div class="learning-stats">
+                <div class="stat-card liquid-glass-card">
+                    <h3 class="stat-number">12</h3>
+                    <p class="stat-label">Доступных курсов</p>
+                </div>
+                <div class="stat-card liquid-glass-card">
+                    <h3 class="stat-number">3</h3>
+                    <p class="stat-label">Завершено</p>
+                </div>
+                <div class="stat-card liquid-glass-card">
+                    <h3 class="stat-number">2</h3>
+                    <p class="stat-label">В процессе</p>
+                </div>
+                <div class="stat-card liquid-glass-card">
+                    <h3 class="stat-number">42%</h3>
+                    <p class="stat-label">Общий прогресс</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

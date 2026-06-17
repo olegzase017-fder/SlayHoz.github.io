@@ -1,0 +1,230 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Документы - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="index.html" class="logo">ЛесХоз</a>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">🏠 Главная</a></li>
+                <li class="nav-item">
+                    <a href="knowledge-base.html" class="nav-link">📚 Инструкции</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="knowledge-base.html" class="dropdown-item">Все категории</a></li>
+                        <li><a href="knowledge-base.html#safety" class="dropdown-item">Техника безопасности</a></li>
+                        <li><a href="knowledge-base.html#tools" class="dropdown-item">Работа с инструментами</a></li>
+                        <li><a href="knowledge-base.html#reforestation" class="dropdown-item">Лесовосстановление</a></li>
+                        <li><a href="knowledge-base.html#ecology" class="dropdown-item">Экология</a></li>
+                        <li><a href="knowledge-base.html#interactive" class="dropdown-item">Интерактивные инструкции</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">👤 Личный кабинет</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html" class="dropdown-item">Профиль</a></li>
+                        <li><a href="profile-schedule.html" class="dropdown-item">График смен</a></li>
+                        <li><a href="profile-achievements.html" class="dropdown-item">Достижения</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="tools.html" class="nav-link active">🛠️ Инструментарий</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="tools-registries.html" class="dropdown-item">Внутренние реестры</a></li>
+                        <li><a href="tools-documents.html" class="dropdown-item active">Документы</a></li>
+                        <li><a href="tools-reports.html" class="dropdown-item">Отчеты</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="database.html" class="nav-link">🗄️ База данных</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="database.html" class="dropdown-item">Обзор</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <div class="flex flex-between mb-xl">
+                <div>
+                    <h1>Документы</h1>
+                    <p class="text-secondary">Хранилище документов и регламентов</p>
+                </div>
+                <button class="btn btn-primary btn-large">Загрузить документ</button>
+            </div>
+
+            <!-- Фильтры и поиск -->
+            <div class="card mb-lg">
+                <div class="grid">
+                    <div class="col-span-8">
+                        <input type="text" class="form-input" placeholder="Поиск документов...">
+                    </div>
+                    <div class="col-span-4">
+                        <select class="form-select">
+                            <option>Все категории</option>
+                            <option>Регламенты</option>
+                            <option>Инструкции</option>
+                            <option>Отчеты</option>
+                            <option>Договоры</option>
+                            <option>Планы</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Категории -->
+            <div class="grid grid-4 mb-xl">
+                <div class="card text-center">
+                    <h3 style="font-size: 32px; margin-bottom: var(--spacing-xs);">📋</h3>
+                    <h4>Регламенты</h4>
+                    <p class="text-caption">45 документов</p>
+                </div>
+                <div class="card text-center">
+                    <h3 style="font-size: 32px; margin-bottom: var(--spacing-xs);">📖</h3>
+                    <h4>Инструкции</h4>
+                    <p class="text-caption">78 документов</p>
+                </div>
+                <div class="card text-center">
+                    <h3 style="font-size: 32px; margin-bottom: var(--spacing-xs);">📊</h3>
+                    <h4>Отчеты</h4>
+                    <p class="text-caption">112 документов</p>
+                </div>
+                <div class="card text-center">
+                    <h3 style="font-size: 32px; margin-bottom: var(--spacing-xs);">📄</h3>
+                    <h4>Договоры</h4>
+                    <p class="text-caption">34 документа</p>
+                </div>
+            </div>
+
+            <!-- Список документов -->
+            <div class="grid">
+                <div class="col-span-8">
+                    <h3 class="mb-md">Последние документы</h3>
+                    
+                    <div class="card mb-md">
+                        <div class="flex flex-between mb-sm">
+                            <div>
+                                <h4>Регламент по технике безопасности в лесу</h4>
+                                <p class="text-caption">Регламенты • Обновлен 2 дня назад</p>
+                            </div>
+                            <span class="badge badge-primary">Важный</span>
+                        </div>
+                        <p class="text-secondary mb-md">
+                            Полный регламент по соблюдению техники безопасности при работе 
+                            в лесных массивах. Включает правила работы с инструментами и оборудованием.
+                        </p>
+                        <div class="flex gap-sm">
+                            <button class="btn btn-primary btn-small">Открыть</button>
+                            <button class="btn btn-secondary btn-small">Скачать</button>
+                            <button class="btn btn-ghost btn-small">Поделиться</button>
+                        </div>
+                    </div>
+
+                    <div class="card mb-md">
+                        <div class="flex flex-between mb-sm">
+                            <div>
+                                <h4>Инструкция по посадке саженцев</h4>
+                                <p class="text-caption">Инструкции • Обновлен 5 дней назад</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary mb-md">
+                            Пошаговая инструкция по правильной посадке саженцев различных пород деревьев. 
+                            Включает схемы и рекомендации по уходу.
+                        </p>
+                        <div class="flex gap-sm">
+                            <button class="btn btn-primary btn-small">Открыть</button>
+                            <button class="btn btn-secondary btn-small">Скачать</button>
+                            <button class="btn btn-ghost btn-small">Поделиться</button>
+                        </div>
+                    </div>
+
+                    <div class="card mb-md">
+                        <div class="flex flex-between mb-sm">
+                            <div>
+                                <h4>Квартальный отчет за Q1 2024</h4>
+                                <p class="text-caption">Отчеты • Создан 1 неделю назад</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary mb-md">
+                            Полный квартальный отчет о деятельности компании за первый квартал 2024 года. 
+                            Включает статистику, достижения и планы.
+                        </p>
+                        <div class="flex gap-sm">
+                            <button class="btn btn-primary btn-small">Открыть</button>
+                            <button class="btn btn-secondary btn-small">Скачать</button>
+                            <button class="btn btn-ghost btn-small">Поделиться</button>
+                        </div>
+                    </div>
+
+                    <div class="card mb-md">
+                        <div class="flex flex-between mb-sm">
+                            <div>
+                                <h4>План лесовосстановления на 2024 год</h4>
+                                <p class="text-caption">Планы • Создан 2 недели назад</p>
+                            </div>
+                            <span class="badge badge-success">Актуальный</span>
+                        </div>
+                        <p class="text-secondary mb-md">
+                            Детальный план мероприятий по лесовосстановлению на текущий год. 
+                            Включает графики работ и целевые показатели.
+                        </p>
+                        <div class="flex gap-sm">
+                            <button class="btn btn-primary btn-small">Открыть</button>
+                            <button class="btn btn-secondary btn-small">Скачать</button>
+                            <button class="btn btn-ghost btn-small">Поделиться</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-4">
+                    <div class="card mb-md">
+                        <h4 class="mb-md">Быстрый доступ</h4>
+                        <div class="flex flex-column gap-sm">
+                            <button class="btn btn-secondary" style="justify-content: flex-start;">📋 Мои документы</button>
+                            <button class="btn btn-secondary" style="justify-content: flex-start;">⭐ Избранное</button>
+                            <button class="btn btn-secondary" style="justify-content: flex-start;">📤 Недавно загруженные</button>
+                            <button class="btn btn-secondary" style="justify-content: flex-start;">🔍 Поиск по тегам</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4 class="mb-md">Статистика</h4>
+                        <div class="flex flex-column gap-md">
+                            <div>
+                                <div class="flex flex-between mb-xs">
+                                    <span class="text-secondary">Всего документов</span>
+                                    <strong>234</strong>
+                                </div>
+                                <div class="flex flex-between mb-xs">
+                                    <span class="text-secondary">За этот месяц</span>
+                                    <strong>12</strong>
+                                </div>
+                                <div class="flex flex-between">
+                                    <span class="text-secondary">Общий объем</span>
+                                    <strong>2.4 ГБ</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

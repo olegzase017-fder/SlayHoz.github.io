@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-page register-page">
+    <!-- Переключатель темы -->
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Переключить тему">
+        <span class="theme-icon theme-icon-sun">☀️</span>
+        <span class="theme-icon theme-icon-moon">🌙</span>
+    </button>
+    
+    <!-- Фоновые тени деревьев -->
+    <div class="login-background">
+        <svg class="tree-shadows" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+            <defs>
+                <filter id="treeShadow">
+                    <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+                    <feOffset dx="0" dy="4" result="offsetblur"/>
+                    <feComponentTransfer>
+                        <feFuncA type="linear" slope="0.4"/>
+                    </feComponentTransfer>
+                    <feMerge>
+                        <feMergeNode/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+            </defs>
+            <g filter="url(#treeShadow)">
+                <!-- Абстрактные тени ветвей и деревьев -->
+                <path d="M100,200 Q200,100 300,200 T500,200" 
+                      stroke="#A8B8AF" 
+                      stroke-width="2" 
+                      fill="none" 
+                      opacity="0.3"/>
+                <path d="M200,400 Q350,250 500,400 T800,400" 
+                      stroke="#A8B8AF" 
+                      stroke-width="3" 
+                      fill="none" 
+                      opacity="0.2"/>
+                <path d="M300,600 Q500,400 700,600 T1100,600" 
+                      stroke="#A8B8AF" 
+                      stroke-width="2.5" 
+                      fill="none" 
+                      opacity="0.25"/>
+                <path d="M150,500 Q300,350 450,500 T750,500" 
+                      stroke="#A8B8AF" 
+                      stroke-width="2" 
+                      fill="none" 
+                      opacity="0.2"/>
+                <path d="M400,300 Q550,150 700,300 T1000,300" 
+                      stroke="#A8B8AF" 
+                      stroke-width="2" 
+                      fill="none" 
+                      opacity="0.3"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Окно регистрации в стиле сайта (жидкое стекло) -->
+    <div class="login-container register-container">
+        <div class="liquid-glass-login register-glass">
+            <div class="register-step-badge">Шаг 1 из 2</div>
+            <!-- Логотип -->
+            <div class="login-logo">
+                <h1 class="logo-text">ЛесХоз</h1>
+                <p class="logo-subtitle">Регистрация сотрудника</p>
+                <p class="register-hint">Создайте аккаунт для доступа к порталу</p>
+                <p class="register-hint text-caption" style="margin-top:4px;">В бета-версии аккаунт сохраняется в браузере, если Supabase недоступен.</p>
+            </div>
+
+            <!-- Форма регистрации -->
+            <form class="login-form" id="registerForm">
+                <div class="form-group">
+                    <label class="form-label" for="reg-name">Имя</label>
+                    <input 
+                        type="text" 
+                        id="reg-name" 
+                        class="form-input login-input" 
+                        placeholder="Иван"
+                        required
+                        autocomplete="given-name">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="reg-surname">Фамилия</label>
+                    <input 
+                        type="text" 
+                        id="reg-surname" 
+                        class="form-input login-input" 
+                        placeholder="Иванов"
+                        required
+                        autocomplete="family-name">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="reg-email">Email</label>
+                    <input 
+                        type="email" 
+                        id="reg-email" 
+                        class="form-input login-input" 
+                        placeholder="your.email@leshoz.ru"
+                        required
+                        autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="reg-password">Пароль</label>
+                    <input 
+                        type="password" 
+                        id="reg-password" 
+                        class="form-input login-input" 
+                        placeholder="••••••••"
+                        required
+                        autocomplete="new-password"
+                        minlength="8">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="reg-password-confirm">Подтвердите пароль</label>
+                    <input 
+                        type="password" 
+                        id="reg-password-confirm" 
+                        class="form-input login-input" 
+                        placeholder="••••••••"
+                        required
+                        autocomplete="new-password"
+                        minlength="8">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="reg-department">Отдел</label>
+                    <select 
+                        id="reg-department" 
+                        class="form-input login-input" 
+                        required>
+                        <option value="">Выберите отдел</option>
+                        <option value="forestry">Лесное хозяйство</option>
+                        <option value="ecology">Экология</option>
+                        <option value="reforestation">Лесовосстановление</option>
+                        <option value="safety">Техника безопасности</option>
+                        <option value="administration">Администрация</option>
+                    </select>
+                </div>
+
+                <div class="form-remember">
+                    <label class="checkbox-label">
+                        <input type="checkbox" required>
+                        <span>Я согласен с условиями использования</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary login-submit">Зарегистрироваться</button>
+
+                <div class="login-footer">
+                    <p class="text-center" style="color: var(--color-text-secondary);">
+                        Уже есть аккаунт? 
+                        <a href="login.html" id="registerToLoginLink" style="color: var(--color-text-primary); text-decoration: none; font-weight: var(--font-weight-medium);">Войти</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof initTheme === 'function') initTheme();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок — ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="day-mode">
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-left">
+                <a href="index.html" class="logo">ЛесХоз</a>
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Переключить тему">
+                    <span class="theme-icon theme-icon-sun">☀️</span>
+                    <span class="theme-icon theme-icon-moon">🌙</span>
+                </button>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="learning-center.html" class="nav-link active">📚 Учебный центр</a></li>
+                <li><a href="profile.html" class="nav-link">👤 Личный кабинет</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section" id="courseLessonPage">
+        <div class="container">
+            <a href="#" class="learning-back" id="courseLessonBack">← К курсу</a>
+
+            <div class="card liquid-glass-card" id="courseLessonCard">
+                <p class="text-caption mb-sm" id="courseLessonBreadcrumb">Модуль 1 из 5</p>
+                <h1 class="mb-md" id="courseLessonTitle">Загрузка урока...</h1>
+                <div id="courseLessonBody" class="course-lesson-body mb-lg"></div>
+                <div id="courseLessonQuiz" class="course-lesson-quiz mb-lg" style="display:none;"></div>
+                <div class="flex gap-md flex-wrap align-items-center">
+                    <button type="button" class="btn btn-primary btn-large" id="courseLessonCompleteBtn">Завершить модуль</button>
+                    <button type="button" class="btn btn-success btn-large" id="courseLessonFinishCourseBtn" style="display:none;">Завершить курс</button>
+                    <button type="button" class="btn btn-secondary btn-large" id="courseLessonNextBtn" style="display:none;">Следующий модуль →</button>
+                </div>
+                <p class="text-caption text-secondary mt-md" id="courseLessonHint"></p>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="course-content.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

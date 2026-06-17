@@ -1,0 +1,404 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-left">
+                <a href="index.html" class="logo">ЛесХоз</a>
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Переключить тему">
+                    <span class="theme-icon theme-icon-sun">☀️</span>
+                    <span class="theme-icon theme-icon-moon">🌙</span>
+                </button>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">🏠 Главная</a></li>
+                <li class="nav-item">
+                    <a href="knowledge-base.html" class="nav-link">📚 Инструкции</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="knowledge-base.html" class="dropdown-item">Все категории</a></li>
+                        <li><a href="knowledge-base.html#safety" class="dropdown-item">Техника безопасности</a></li>
+                        <li><a href="knowledge-base.html#tools" class="dropdown-item">Работа с инструментами</a></li>
+                        <li><a href="knowledge-base.html#reforestation" class="dropdown-item">Лесовосстановление</a></li>
+                        <li><a href="knowledge-base.html#ecology" class="dropdown-item">Экология</a></li>
+                        <li><a href="knowledge-base.html#interactive" class="dropdown-item">Интерактивные инструкции</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link active">👤 Личный кабинет</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html" class="dropdown-item active">Профиль</a></li>
+                        <li><a href="profile-schedule.html" class="dropdown-item">График смен</a></li>
+                        <li><a href="profile-achievements.html" class="dropdown-item">Достижения</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="tools.html" class="nav-link">🛠️ Инструментарий</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="tools-registries.html" class="dropdown-item">Внутренние реестры</a></li>
+                        <li><a href="tools-documents.html" class="dropdown-item">Документы</a></li>
+                        <li><a href="tools-reports.html" class="dropdown-item">Отчеты</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="database.html" class="nav-link">🗄️ База данных</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="database.html" class="dropdown-item">Обзор</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid">
+                <div class="col-span-3">
+                    <div class="sidebar">
+                        <ul class="sidebar-menu">
+                            <li class="sidebar-item active">
+                                <a href="profile.html" class="sidebar-link active">👤 Профиль</a>
+                            </li>
+                            <li class="sidebar-item">
+                                <a href="profile-schedule.html" class="sidebar-link">📅 График смен</a>
+                            </li>
+                            <li class="sidebar-item">
+                                <a href="profile-achievements.html" class="sidebar-link">🏆 Достижения</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-span-9">
+                    <h1 class="mb-xl" style="text-align: right; padding-right: var(--spacing-xl);">Профиль сотрудника</h1>
+
+                    <div class="card mb-md profile-sync-status" id="profileSyncStatus" role="status" aria-live="polite">
+                        <p class="text-caption mb-sm">Статус сохранения в базу</p>
+                        <p id="profileSyncStatusText">Проверка подключения…</p>
+                    </div>
+
+                    <!-- Информация о сотруднике -->
+                    <div class="card mb-lg profile-main-card">
+                        <div class="profile-header-section">
+                            <!-- Аватар в круглой стеклянной форме -->
+                            <div class="profile-avatar-glass" id="profileAvatar">
+                                <div class="avatar-inner">
+                                    <div class="avatar-initials" id="avatarInitials">ИП</div>
+                                </div>
+                                <div class="avatar-glow"></div>
+                            </div>
+                            <div class="profile-info-section">
+                                <h2 id="profileFullName">Иванов Петр Сергеевич</h2>
+                                <p class="text-secondary" id="profilePosition">Руководитель отдела</p>
+                                <p class="text-secondary mb-md" id="profileDepartment">лесного хозяйства</p>
+                                <div class="flex gap-md flex-wrap">
+                                    <span class="badge badge-primary" id="profileDepartmentBadge">Лесное хозяйство</span>
+                                    <span class="badge" id="profileExperience">Стаж: 8 лет</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-details-grid" id="profileSummaryGrid">
+                            <div class="profile-detail-item">
+                                <span class="profile-detail-label">Email</span>
+                                <span class="profile-detail-value" id="profileSummaryEmail">—</span>
+                            </div>
+                            <div class="profile-detail-item">
+                                <span class="profile-detail-label">Телефон</span>
+                                <span class="profile-detail-value" id="profileSummaryPhone">—</span>
+                            </div>
+                            <div class="profile-detail-item">
+                                <span class="profile-detail-label">Рабочий телефон</span>
+                                <span class="profile-detail-value" id="profileSummaryWorkPhone">—</span>
+                            </div>
+                            <div class="profile-detail-item">
+                                <span class="profile-detail-label">Дата рождения</span>
+                                <span class="profile-detail-value" id="profileSummaryBirthDate">—</span>
+                            </div>
+                            <div class="profile-detail-item">
+                                <span class="profile-detail-label">Табельный номер</span>
+                                <span class="profile-detail-value" id="profileSummaryEmployeeNumber">—</span>
+                            </div>
+                            <div class="profile-detail-item">
+                                <span class="profile-detail-label">Дата приёма</span>
+                                <span class="profile-detail-value" id="profileSummaryHireDate">—</span>
+                            </div>
+                            <div class="profile-detail-item">
+                                <span class="profile-detail-label">Участок</span>
+                                <span class="profile-detail-value" id="profileSummarySite">—</span>
+                            </div>
+                            <div class="profile-detail-item">
+                                <span class="profile-detail-label">Telegram</span>
+                                <span class="profile-detail-value" id="profileSummaryMessenger">—</span>
+                            </div>
+                            <div class="profile-detail-item profile-detail-item-wide">
+                                <span class="profile-detail-label">Адрес</span>
+                                <span class="profile-detail-value" id="profileSummaryAddress">—</span>
+                            </div>
+                            <div class="profile-detail-item profile-detail-item-wide">
+                                <span class="profile-detail-label">Экстренный контакт</span>
+                                <span class="profile-detail-value" id="profileSummaryEmergency">—</span>
+                            </div>
+                        </div>
+
+                        <div class="profile-actions-section">
+                            <button type="button" class="btn btn-secondary" id="editProfileBtn" onclick="toggleEditMode()">Редактировать профиль</button>
+                            <button type="button" class="btn btn-primary" id="saveProfileBtn" onclick="saveProfile()" style="display: none;">Сохранить изменения</button>
+                            <button type="button" class="btn btn-ghost" id="cancelEditBtn" onclick="cancelEdit()" style="display: none;">Отмена</button>
+                        </div>
+                    </div>
+
+                    <!-- Статистика достижений - пузырчатые графики -->
+                    <div class="card mb-lg">
+                        <h3 class="mb-lg">Статистика достижений</h3>
+                        <div class="bubble-stats-container">
+                            <div class="bubble-charts">
+                            <!-- Выполнение задач -->
+                            <div class="bubble-chart-item">
+                                <div class="bubble-chart">
+                                    <!-- Центральный пузырь - общий процент -->
+                                    <div class="bubble bubble-center" 
+                                         data-category="Выполнение задач" 
+                                         data-value="85%" 
+                                         data-info="Общий процент выполнения задач: 85%">
+                                        <span class="bubble-value">85%</span>
+                                    </div>
+                                    <!-- Задачи выполнены -->
+                                    <div class="bubble bubble-small bubble-top" 
+                                         data-category="Выполнение задач" 
+                                         data-value="65%" 
+                                         data-info="Задачи выполнены: 65%">
+                                        <span class="bubble-value">65%</span>
+                                    </div>
+                                    <!-- Задачи в работе -->
+                                    <div class="bubble bubble-small bubble-right" 
+                                         data-category="Выполнение задач" 
+                                         data-value="15%" 
+                                         data-info="Задачи в работе: 15%">
+                                        <span class="bubble-value">15%</span>
+                                    </div>
+                                    <!-- Задачи в ожидании -->
+                                    <div class="bubble bubble-small bubble-bottom" 
+                                         data-category="Выполнение задач" 
+                                         data-value="5%" 
+                                         data-info="Задачи в ожидании: 5%">
+                                        <span class="bubble-value">5%</span>
+                                    </div>
+                                </div>
+                                <p class="bubble-label">Выполнение задач</p>
+                            </div>
+                            
+                            <!-- Прогресс обучения -->
+                            <div class="bubble-chart-item">
+                                <div class="bubble-chart">
+                                    <!-- Центральный пузырь - общий процент -->
+                                    <div class="bubble bubble-center" 
+                                         data-category="Прогресс обучения" 
+                                         data-value="78%" 
+                                         data-info="Общий процент прогресса обучения: 78%">
+                                        <span class="bubble-value">78%</span>
+                                    </div>
+                                    <!-- Курсы по повышению квалификации -->
+                                    <div class="bubble bubble-small bubble-top" 
+                                         data-category="Прогресс обучения" 
+                                         data-value="42%" 
+                                         data-info="Пройдены курсы по повышению квалификации: 42%">
+                                        <span class="bubble-value">42%</span>
+                                    </div>
+                                    <!-- Курсы по технике безопасности -->
+                                    <div class="bubble bubble-small bubble-right" 
+                                         data-category="Прогресс обучения" 
+                                         data-value="28%" 
+                                         data-info="Курсы по технике безопасности: 28%">
+                                        <span class="bubble-value">28%</span>
+                                    </div>
+                                    <!-- Сторонние курсы -->
+                                    <div class="bubble bubble-small bubble-bottom" 
+                                         data-category="Прогресс обучения" 
+                                         data-value="8%" 
+                                         data-info="Сторонние курсы: 8%">
+                                        <span class="bubble-value">8%</span>
+                                    </div>
+                                </div>
+                                <p class="bubble-label">Прогресс обучения</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Информационная плитка справа -->
+                        <div class="bubble-info-panel" id="bubbleInfoPanel">
+                            <button class="bubble-info-panel-close" onclick="closeBubbleInfoPanel()" aria-label="Закрыть">×</button>
+                            <div class="bubble-info-panel-header">
+                                <h4 class="bubble-info-panel-title">Структура данных</h4>
+                                <div class="bubble-info-panel-actions">
+                                    <button class="btn btn-ghost btn-sm" onclick="toggleBubbleEditMode()" id="bubbleEditBtn">
+                                        <span class="edit-icon">✏️</span> Редактировать
+                                    </button>
+                                    <button class="btn btn-primary btn-sm" onclick="addNewBubble()" id="addBubbleBtn">
+                                        <span class="add-icon">➕</span> Новый пузырь
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="bubble-info-section" data-category="Выполнение задач">
+                                <h5 class="bubble-info-section-title">Выполнение задач</h5>
+                                <ul class="bubble-info-list">
+                                    <li class="bubble-info-item" data-label="Задачи выполнены">
+                                        <span class="bubble-info-label">Задачи выполнены</span>
+                                        <span class="bubble-info-value">65%</span>
+                                        <input type="number" class="bubble-info-input" value="65" min="0" max="100" style="display: none;">
+                                    </li>
+                                    <li class="bubble-info-item" data-label="Задачи в работе">
+                                        <span class="bubble-info-label">Задачи в работе</span>
+                                        <span class="bubble-info-value">15%</span>
+                                        <input type="number" class="bubble-info-input" value="15" min="0" max="100" style="display: none;">
+                                    </li>
+                                    <li class="bubble-info-item" data-label="Задачи в ожидании">
+                                        <span class="bubble-info-label">Задачи в ожидании</span>
+                                        <span class="bubble-info-value">5%</span>
+                                        <input type="number" class="bubble-info-input" value="5" min="0" max="100" style="display: none;">
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bubble-info-section" data-category="Прогресс обучения">
+                                <h5 class="bubble-info-section-title">Прогресс обучения</h5>
+                                <ul class="bubble-info-list">
+                                    <li class="bubble-info-item" data-label="Пройдены курсы по повышению квалификации">
+                                        <span class="bubble-info-label">Пройдены курсы по повышению квалификации</span>
+                                        <span class="bubble-info-value">42%</span>
+                                        <input type="number" class="bubble-info-input" value="42" min="0" max="100" style="display: none;">
+                                    </li>
+                                    <li class="bubble-info-item" data-label="Курсы по технике безопасности">
+                                        <span class="bubble-info-label">Курсы по технике безопасности</span>
+                                        <span class="bubble-info-value">28%</span>
+                                        <input type="number" class="bubble-info-input" value="28" min="0" max="100" style="display: none;">
+                                    </li>
+                                    <li class="bubble-info-item" data-label="Сторонние курсы">
+                                        <span class="bubble-info-label">Сторонние курсы</span>
+                                        <span class="bubble-info-value">8%</span>
+                                        <input type="number" class="bubble-info-input" value="8" min="0" max="100" style="display: none;">
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bubble-info-edit-actions" id="bubbleEditActions" style="display: none;">
+                                <button class="btn btn-primary" onclick="saveBubbleChanges()">Сохранить</button>
+                                <button class="btn btn-ghost" onclick="cancelBubbleEdit()">Отмена</button>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                    <!-- Личные данные -->
+                    <div class="card mb-lg">
+                        <h3 class="mb-lg">Личные данные</h3>
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Имя</label>
+                                <input type="text" class="form-input" id="profileFirstName" value="Петр" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Фамилия</label>
+                                <input type="text" class="form-input" id="profileLastName" value="Иванов" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Отчество</label>
+                                <input type="text" class="form-input" id="profileMiddleName" value="Сергеевич" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Дата рождения</label>
+                                <input type="date" class="form-input" id="profileBirthDate" value="1985-05-15" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">СНИЛС</label>
+                                <input type="text" class="form-input" id="profileSnils" placeholder="000-000-000 00" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Контакты -->
+                    <div class="card mb-lg">
+                        <h3 class="mb-lg">Контакты</h3>
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" id="profileEmail" value="petr.ivanov@leshoz.ru" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Telegram / мессенджер</label>
+                                <input type="text" class="form-input" id="profileMessenger" placeholder="@username" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Телефон</label>
+                                <input type="tel" class="form-input" id="profilePhone" value="+7 (999) 123-45-67" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Рабочий телефон</label>
+                                <input type="tel" class="form-input" id="profileWorkPhone" value="+7 (495) 123-45-67" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Контакт для экстренной связи</label>
+                                <input type="text" class="form-input" id="profileEmergencyContact" placeholder="ФИО и телефон" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Адрес проживания</label>
+                                <input type="text" class="form-input" id="profileAddress" value="г. Москва, ул. Лесная, д. 10" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Рабочая информация -->
+                    <div class="card">
+                        <h3 class="mb-lg">Рабочая информация</h3>
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Должность</label>
+                                <input type="text" class="form-input" id="profileWorkPosition" value="Руководитель отдела" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Отдел</label>
+                                <input type="text" class="form-input" id="profileWorkDepartment" value="Лесное хозяйство" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Участок / место работы</label>
+                                <input type="text" class="form-input" id="profileSite" placeholder="Участок «Северный»" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Дата приема на работу</label>
+                                <input type="date" class="form-input" id="profileHireDate" value="2016-03-01" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Табельный номер</label>
+                                <input type="text" class="form-input" id="profileEmployeeNumber" value="LH-2016-045" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Всплывающая плитка с информацией о пузыре (вне карточки для правильного позиционирования) -->
+    <div class="bubble-info-card" id="bubbleInfoCard" style="display: none;">
+        <button class="bubble-info-close" onclick="closeBubbleInfo()">×</button>
+        <h4 class="bubble-info-category" id="bubbleInfoCategory"></h4>
+        <div class="bubble-info-value" id="bubbleInfoValue"></div>
+        <p class="bubble-info-text" id="bubbleInfoText"></p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

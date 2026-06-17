@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в систему - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-page">
+    <!-- Переключатель темы -->
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Переключить тему">
+        <span class="theme-icon theme-icon-sun">☀️</span>
+        <span class="theme-icon theme-icon-moon">🌙</span>
+    </button>
+    
+    <!-- Фоновые тени деревьев -->
+    <div class="login-background">
+        <svg class="tree-shadows" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+            <defs>
+                <filter id="treeShadow">
+                    <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+                    <feOffset dx="0" dy="4" result="offsetblur"/>
+                    <feComponentTransfer>
+                        <feFuncA type="linear" slope="0.4"/>
+                    </feComponentTransfer>
+                    <feMerge>
+                        <feMergeNode/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+            </defs>
+            <g filter="url(#treeShadow)">
+                <!-- Абстрактные тени ветвей и деревьев -->
+                <path d="M100,200 Q200,100 300,200 T500,200 L500,400 Q400,500 300,400 L300,200 Z" 
+                      fill="rgba(168, 184, 175, 0.15)" 
+                      opacity="0.6"/>
+                <path d="M700,150 Q800,50 900,150 T1100,150 L1100,350 Q1000,450 900,350 L900,150 Z" 
+                      fill="rgba(168, 184, 175, 0.12)" 
+                      opacity="0.5"/>
+                <path d="M200,500 Q350,400 500,500 T800,500 L800,700 Q700,800 600,700 L600,500 Z" 
+                      fill="rgba(168, 184, 175, 0.1)" 
+                      opacity="0.4"/>
+                <path d="M50,300 Q150,200 250,300 T450,300" 
+                      stroke="rgba(168, 184, 175, 0.2)" 
+                      stroke-width="3" 
+                      fill="none"/>
+                <path d="M750,300 Q850,200 950,300 T1150,300" 
+                      stroke="rgba(168, 184, 175, 0.18)" 
+                      stroke-width="2.5" 
+                      fill="none"/>
+                <path d="M300,600 Q500,500 700,600 T1100,600" 
+                      stroke="rgba(168, 184, 175, 0.15)" 
+                      stroke-width="2" 
+                      fill="none"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Окно авторизации (Шаг 2 — после регистрации) -->
+    <div class="login-container register-container">
+        <div class="liquid-glass-login register-glass">
+            <div class="register-step-badge">Шаг 2 из 2</div>
+            <!-- Логотип -->
+            <div class="login-logo">
+                <h1 class="logo-text">ЛесХоз</h1>
+                <p class="logo-subtitle">Вход в систему</p>
+            </div>
+
+            <!-- Форма входа -->
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="email">Email</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        class="form-input login-input" 
+                        placeholder="your.email@leshoz.ru"
+                        required
+                        autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Пароль</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        class="form-input login-input" 
+                        placeholder="Введите пароль"
+                        required
+                        autocomplete="current-password">
+                </div>
+
+                <div class="form-group form-remember">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="remember">
+                        <span>Запомнить меня</span>
+                    </label>
+                    <a href="#" class="forgot-password">Забыли пароль?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-large login-submit">
+                    Войти в систему
+                </button>
+            </form>
+
+            <!-- Дополнительная информация -->
+            <div class="login-footer">
+                <p class="text-center" style="color: var(--color-text-secondary); margin-bottom: var(--spacing-sm);">
+                    Вход доступен только для сотрудников компании
+                </p>
+                <p class="text-center" style="color: var(--color-text-secondary);">
+                    Нет аккаунта? 
+                    <a href="register.html" style="color: var(--color-text-primary); text-decoration: none; font-weight: var(--font-weight-medium);">Зарегистрироваться</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Инициализация темы
+        if (typeof initTheme === 'function') {
+            initTheme();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>График смен - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="index.html" class="logo">ЛесХоз</a>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">🏠 Главная</a></li>
+                <li class="nav-item">
+                    <a href="knowledge-base.html" class="nav-link">📚 Инструкции</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="knowledge-base.html" class="dropdown-item">Все категории</a></li>
+                        <li><a href="knowledge-base.html#safety" class="dropdown-item">Техника безопасности</a></li>
+                        <li><a href="knowledge-base.html#tools" class="dropdown-item">Работа с инструментами</a></li>
+                        <li><a href="knowledge-base.html#reforestation" class="dropdown-item">Лесовосстановление</a></li>
+                        <li><a href="knowledge-base.html#ecology" class="dropdown-item">Экология</a></li>
+                        <li><a href="knowledge-base.html#interactive" class="dropdown-item">Интерактивные инструкции</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link active">👤 Личный кабинет</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html" class="dropdown-item">Профиль</a></li>
+                        <li><a href="profile-schedule.html" class="dropdown-item active">График смен</a></li>
+                        <li><a href="profile-achievements.html" class="dropdown-item">Достижения</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="tools.html" class="nav-link">🛠️ Инструментарий</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="tools-registries.html" class="dropdown-item">Внутренние реестры</a></li>
+                        <li><a href="tools-documents.html" class="dropdown-item">Документы</a></li>
+                        <li><a href="tools-reports.html" class="dropdown-item">Отчеты</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="database.html" class="nav-link">🗄️ База данных</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="database.html" class="dropdown-item">Обзор</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section profile-schedule">
+        <div class="container">
+            <div class="grid">
+                <div class="col-span-3">
+                    <div class="sidebar">
+                        <ul class="sidebar-menu">
+                            <li class="sidebar-item">
+                                <a href="profile.html" class="sidebar-link">👤 Профиль</a>
+                            </li>
+                            <li class="sidebar-item active">
+                                <a href="profile-schedule.html" class="sidebar-link active">📅 График смен</a>
+                            </li>
+                            <li class="sidebar-item">
+                                <a href="profile-achievements.html" class="sidebar-link">🏆 Достижения</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-span-9">
+                    <div class="flex flex-between mb-xl">
+                        <div>
+                            <h1>График смен</h1>
+                            <p class="text-secondary">Текущий график работы и история смен</p>
+                        </div>
+                        <button class="btn btn-primary" id="requestChangeBtn">Запросить изменение</button>
+                    </div>
+
+                    <!-- Текущий месяц -->
+                    <div class="card mb-lg">
+                        <div class="flex flex-between mb-lg">
+                            <h3 id="calendarMonthTitle">Март 2024</h3>
+                            <div class="flex gap-sm">
+                                <button class="btn btn-ghost btn-small calendar-nav-btn" id="calendarPrevBtn" aria-label="Предыдущий месяц">‹</button>
+                                <button class="btn btn-ghost btn-small calendar-nav-btn" id="calendarTodayBtn">Сегодня</button>
+                                <button class="btn btn-ghost btn-small calendar-nav-btn" id="calendarNextBtn" aria-label="Следующий месяц">›</button>
+                            </div>
+                        </div>
+                        <div class="calendar-grid" id="calendarGrid">
+                            <!-- Календарь будет сгенерирован динамически через JavaScript -->
+                        </div>
+                        <div class="flex gap-md mt-lg">
+                            <div class="flex gap-sm align-items-center">
+                                <div class="calendar-legend work-day"></div>
+                                <span class="text-small">Рабочий день</span>
+                            </div>
+                            <div class="flex gap-sm align-items-center">
+                                <div class="calendar-legend day-off"></div>
+                                <span class="text-small">Выходной</span>
+                            </div>
+                            <div class="flex gap-sm align-items-center">
+                                <div class="calendar-legend current-day"></div>
+                                <span class="text-small">Текущий день</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Текущая смена -->
+                    <div class="card mb-lg" id="currentShiftCard">
+                        <h3 class="mb-lg">Текущая смена</h3>
+                        <div class="grid grid-2">
+                            <div>
+                                <p class="text-caption mb-xs">Дата</p>
+                                <h4 id="currentShiftDate">—</h4>
+                            </div>
+                            <div>
+                                <p class="text-caption mb-xs">Время</p>
+                                <h4 id="currentShiftTime">—</h4>
+                            </div>
+                            <div>
+                                <p class="text-caption mb-xs">Место работы</p>
+                                <h4 id="currentShiftLocation">—</h4>
+                            </div>
+                            <div>
+                                <p class="text-caption mb-xs">Тип смены</p>
+                                <h4 id="currentShiftType">—</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- История смен -->
+                    <div class="card mb-lg">
+                        <h3 class="mb-lg">История смен</h3>
+                        <div class="flex flex-between mb-md">
+                            <div class="flex gap-sm" id="shiftHistoryFilters">
+                                <button type="button" class="btn btn-ghost active-filter" data-filter="current">Текущий месяц</button>
+                                <button type="button" class="btn btn-ghost" data-filter="prev">Прошлый месяц</button>
+                                <button type="button" class="btn btn-ghost" data-filter="all">Все</button>
+                            </div>
+                        </div>
+                        <div class="flex flex-column gap-sm" id="shiftHistoryList">
+                            <p class="text-secondary text-small">Загрузка истории смен…</p>
+                        </div>
+                    </div>
+
+                    <!-- Запросы на изменение -->
+                    <div class="card">
+                        <h3 class="mb-lg">Запросы на изменение графика</h3>
+                        <div id="scheduleRequestsList">
+                            <p class="text-secondary text-small">Загрузка запросов…</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Всплывающая карточка информации о дне -->
+    <div class="day-info-card" id="dayInfoCard" style="display: none;">
+        <div class="day-info-header">
+            <h4 id="dayInfoDate">15 марта 2024</h4>
+            <button class="day-info-close" id="dayInfoClose" aria-label="Закрыть">×</button>
+        </div>
+        <div class="day-info-content">
+            <div class="day-info-type mb-md">
+                <span class="badge" id="dayInfoType">Рабочий день</span>
+            </div>
+            <div class="day-info-details mb-md" id="dayInfoDetails">
+                <p><strong>Время:</strong> 08:00 - 17:00</p>
+                <p><strong>Место:</strong> Северный участок</p>
+            </div>
+            <button class="btn btn-primary w-full" id="selectDayBtn">Выбрать этот день</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно запроса изменения графика -->
+    <div class="modal" id="requestChangeModal" style="display: none;">
+        <div class="modal-content">
+            <div class="flex flex-between mb-lg">
+                <h2>Запрос на изменение графика</h2>
+                <button class="day-info-close" id="modalCloseBtn" aria-label="Закрыть">×</button>
+            </div>
+            <form id="requestChangeForm" data-form-type="schedule">
+                <div class="form-group mb-md">
+                    <label class="form-label">Выбранная дата</label>
+                    <input type="text" class="form-input" id="selectedDateInput" readonly>
+                    <input type="hidden" id="selectedDateIso" name="selectedDate">
+                </div>
+                <div class="form-group mb-md">
+                    <label class="form-label">Тип запроса</label>
+                    <select class="form-select" id="requestType" required>
+                        <option value="">Выберите тип запроса</option>
+                        <option value="swap">Замена смены</option>
+                        <option value="cancel">Отмена смены</option>
+                        <option value="change">Изменение времени</option>
+                        <option value="other">Другое</option>
+                    </select>
+                </div>
+                <div class="form-group mb-md">
+                    <label class="form-label">Причина</label>
+                    <textarea class="form-textarea" id="requestReason" rows="4" placeholder="Укажите причину запроса..." required></textarea>
+                </div>
+                <div class="form-group mb-md" id="swapDateContainer" style="display: none;">
+                    <label class="form-label">Дата для замены (если применимо)</label>
+                    <input type="date" class="form-input" id="swapDateInput">
+                </div>
+                <div class="flex gap-sm justify-end">
+                    <button type="button" class="btn btn-ghost" id="cancelRequestBtn">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Отправить запрос</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

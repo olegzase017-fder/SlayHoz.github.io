@@ -1,0 +1,215 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реестр проектов - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-left">
+                <a href="index.html" class="logo">ЛесХоз</a>
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Переключить тему">
+                    <span class="theme-icon theme-icon-sun">☀️</span>
+                    <span class="theme-icon theme-icon-moon">🌙</span>
+                </button>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">🏠 Главная</a></li>
+                <li class="nav-item">
+                    <a href="tools.html" class="nav-link active">🛠️ Инструментарий</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="tools-registries.html" class="dropdown-item active">Внутренние реестры</a></li>
+                        <li><a href="tools-documents.html" class="dropdown-item">Документы</a></li>
+                        <li><a href="tools-reports.html" class="dropdown-item">Отчеты</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="database.html" class="nav-link">🗄️ База данных</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="database.html" class="dropdown-item">Обзор</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section" id="projectsRegistryPage">
+        <div class="container">
+            <a href="tools-registries.html" class="registry-back">← Внутренние реестры</a>
+
+            <div class="flex flex-between mb-xl flex-wrap gap-md">
+                <div>
+                    <h1>Реестр проектов</h1>
+                    <p class="text-secondary">Текущие и завершённые проекты с описанием, сроками и участниками</p>
+                </div>
+                <div class="flex gap-sm flex-wrap">
+                    <input type="text" class="form-input registry-search" id="projectsSearch" placeholder="Поиск по названию, руководителю..." aria-label="Поиск проектов">
+                    <button type="button" class="btn btn-primary" id="projectsAddBtn">Создать проект</button>
+                </div>
+            </div>
+
+            <div class="grid grid-4 mb-lg" id="projectsStats">
+                <div class="card text-center registry-stat-card" data-stat="total">
+                    <p class="text-caption mb-xs">Всего</p>
+                    <h3 id="projStatTotal">0</h3>
+                    <p class="text-secondary text-small">проектов</p>
+                </div>
+                <div class="card text-center registry-stat-card registry-stat-card--highlight" data-stat="active">
+                    <p class="text-caption mb-xs">В работе</p>
+                    <h3 id="projStatActive">0</h3>
+                    <p class="text-secondary text-small">активных</p>
+                </div>
+                <div class="card text-center registry-stat-card" data-stat="completed">
+                    <p class="text-caption mb-xs">Завершено</p>
+                    <h3 id="projStatCompleted">0</h3>
+                    <p class="text-secondary text-small">в 2025–2026</p>
+                </div>
+                <div class="card text-center registry-stat-card" data-stat="paused">
+                    <p class="text-caption mb-xs">На паузе</p>
+                    <h3 id="projStatPaused">0</h3>
+                    <p class="text-secondary text-small">проект</p>
+                </div>
+            </div>
+
+            <div class="card mb-lg">
+                <div class="flex gap-md flex-wrap" id="projectsStatusFilters">
+                    <button type="button" class="btn btn-ghost active-filter" data-status="all">Все статусы</button>
+                    <button type="button" class="btn btn-ghost" data-status="active">В работе</button>
+                    <button type="button" class="btn btn-ghost" data-status="completed">Завершён</button>
+                    <button type="button" class="btn btn-ghost" data-status="planned">Планируется</button>
+                    <button type="button" class="btn btn-ghost" data-status="paused">На паузе</button>
+                </div>
+            </div>
+
+            <div class="grid grid-2 mb-lg" id="projectsFeaturedGrid"></div>
+            <p class="text-caption text-center mb-lg" id="projectsFeaturedEmpty" style="display: none;">Нет проектов для карточек-превью. Измените поиск или фильтр.</p>
+
+            <div class="card">
+                <div class="reports-detail-table-wrap">
+                    <table class="reports-table registry-table" id="projectsRegistryTable">
+                        <thead>
+                            <tr>
+                                <th>Код</th>
+                                <th>Проект</th>
+                                <th>Направление</th>
+                                <th>Сроки</th>
+                                <th>Руководитель</th>
+                                <th>Команда</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projectsTableBody"></tbody>
+                    </table>
+                </div>
+                <p class="text-caption mt-md text-center" id="projectsCountLabel"></p>
+            </div>
+            <p class="text-caption text-center mt-lg" id="projectsEmpty" style="display: none;">Проекты не найдены. Измените поиск или фильтр.</p>
+        </div>
+    </section>
+
+    <div class="modal modal--macos" id="projectDetailModal" role="dialog" aria-modal="true" aria-labelledby="projectDetailTitle" aria-hidden="true">
+        <div class="modal-content project-detail-modal">
+            <button type="button" class="modal-close day-info-close" id="projectDetailClose" aria-label="Закрыть">&times;</button>
+            <div class="project-detail-hero">
+                <img id="projectDetailPhoto" src="" alt="" class="project-detail-hero-img">
+                <div class="project-detail-hero-overlay">
+                    <span class="badge" id="projectDetailStatus"></span>
+                </div>
+            </div>
+            <p class="text-caption mb-xs" id="projectDetailCode"></p>
+            <h2 id="projectDetailTitle" class="mb-sm"></h2>
+            <p class="text-secondary mb-md" id="projectDetailSummary"></p>
+            <div class="employee-detail-grid mb-lg">
+                <div><span class="text-caption">Направление</span><p id="projectDetailDirection"></p></div>
+                <div><span class="text-caption">Сроки</span><p id="projectDetailDates"></p></div>
+                <div><span class="text-caption">Руководитель</span><p id="projectDetailLeader"></p></div>
+                <div><span class="text-caption">Команда</span><p id="projectDetailTeam"></p></div>
+                <div><span class="text-caption">Участок / зона</span><p id="projectDetailZone"></p></div>
+                <div><span class="text-caption">Бюджет</span><p id="projectDetailBudget"></p></div>
+            </div>
+            <div class="project-detail-progress mb-lg" id="projectDetailProgressWrap">
+                <div class="flex flex-between mb-xs">
+                    <span class="text-small">Прогресс выполнения</span>
+                    <span class="text-small" id="projectDetailProgressPct"></span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="projectDetailProgressFill"></div></div>
+            </div>
+            <p class="text-secondary mb-md" id="projectDetailDescription"></p>
+            <div class="flex gap-sm flex-wrap">
+                <button type="button" class="btn btn-primary" id="projectDetailReportBtn">Отчёт по проекту</button>
+                <button type="button" class="btn btn-secondary" id="projectDetailTeamBtn">Состав команды</button>
+                <button type="button" class="btn btn-secondary" id="projectDetailCloseBtn">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal modal--macos" id="projectAddModal" role="dialog" aria-modal="true" aria-labelledby="projectAddTitle" aria-hidden="true">
+        <div class="modal-content employee-add-modal">
+            <button type="button" class="modal-close day-info-close" id="projectAddClose" aria-label="Закрыть">&times;</button>
+            <h2 id="projectAddTitle" class="mb-lg">Создать проект</h2>
+            <form id="projectAddForm">
+                <div class="grid grid-2 gap-md">
+                    <div class="form-group">
+                        <label class="form-label" for="addProjName">Название</label>
+                        <input type="text" class="form-input" id="addProjName" required placeholder="Посадка на участке «Восточный»">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addProjLeader">Руководитель</label>
+                        <input type="text" class="form-input" id="addProjLeader" required placeholder="Семенов И.А.">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addProjDirection">Направление</label>
+                        <select class="form-input" id="addProjDirection" required>
+                            <option value="reforestation">Лесовосстановление</option>
+                            <option value="ecology">Экология</option>
+                            <option value="forestry">Лесное хозяйство</option>
+                            <option value="infrastructure">Инфраструктура</option>
+                            <option value="training">Обучение</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addProjStatus">Статус</label>
+                        <select class="form-input" id="addProjStatus" required>
+                            <option value="active">В работе</option>
+                            <option value="planned">Планируется</option>
+                            <option value="completed">Завершён</option>
+                            <option value="paused">На паузе</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addProjDates">Сроки</label>
+                        <input type="text" class="form-input" id="addProjDates" required placeholder="01.03 — 30.06.2026">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addProjTeam">Команда (чел.)</label>
+                        <input type="number" class="form-input" id="addProjTeam" required min="1" max="99" value="4">
+                    </div>
+                    <div class="form-group col-span-2">
+                        <label class="form-label" for="addProjDescription">Описание</label>
+                        <textarea class="form-input" id="addProjDescription" rows="3" placeholder="Краткое описание проекта"></textarea>
+                    </div>
+                    <div class="form-group col-span-2">
+                        <label class="form-label" for="addProjPhotoUrl">URL фото (необязательно)</label>
+                        <input type="url" class="form-input" id="addProjPhotoUrl" placeholder="https://...">
+                    </div>
+                </div>
+                <div class="flex gap-sm flex-wrap mt-lg">
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                    <button type="button" class="btn btn-secondary" id="projectAddCancel">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

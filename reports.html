@@ -1,0 +1,248 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчеты - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="index.html" class="logo">ЛесХоз</a>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">🏠 Главная</a></li>
+                <li class="nav-item">
+                    <a href="knowledge-base.html" class="nav-link">📚 Инструкции</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="knowledge-base.html" class="dropdown-item">Все категории</a></li>
+                        <li><a href="knowledge-base.html#safety" class="dropdown-item">Техника безопасности</a></li>
+                        <li><a href="knowledge-base.html#tools" class="dropdown-item">Работа с инструментами</a></li>
+                        <li><a href="knowledge-base.html#reforestation" class="dropdown-item">Лесовосстановление</a></li>
+                        <li><a href="knowledge-base.html#ecology" class="dropdown-item">Экология</a></li>
+                        <li><a href="knowledge-base.html#interactive" class="dropdown-item">Интерактивные инструкции</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">👤 Личный кабинет</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html" class="dropdown-item">Профиль</a></li>
+                        <li><a href="profile-schedule.html" class="dropdown-item">График смен</a></li>
+                        <li><a href="profile-achievements.html" class="dropdown-item">Достижения</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="tools.html" class="nav-link active">🛠️ Инструментарий</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="tools-registries.html" class="dropdown-item">Внутренние реестры</a></li>
+                        <li><a href="tools-documents.html" class="dropdown-item">Документы</a></li>
+                        <li><a href="tools-reports.html" class="dropdown-item active">Отчеты</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="database.html" class="nav-link">🗄️ База данных</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="database.html" class="dropdown-item">Обзор</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <div class="flex flex-between mb-xl">
+                <div>
+                    <h1>Отчеты</h1>
+                    <p class="text-secondary">Аналитика и отчетность по деятельности компании</p>
+                </div>
+                <button class="btn btn-primary btn-large">Сформировать отчет</button>
+            </div>
+
+            <!-- Типы отчетов -->
+            <div class="grid grid-3 mb-xl">
+                <div class="card">
+                    <h3 style="font-size: 32px; margin-bottom: var(--spacing-xs);">📊</h3>
+                    <h4 class="mb-sm">Операционные отчеты</h4>
+                    <p class="text-secondary text-small mb-md">
+                        Ежедневные и еженедельные отчеты о текущей деятельности
+                    </p>
+                    <button class="btn btn-secondary btn-small">Просмотреть</button>
+                </div>
+                
+                <div class="card">
+                    <h3 style="font-size: 32px; margin-bottom: var(--spacing-xs);">📈</h3>
+                    <h4 class="mb-sm">Аналитические отчеты</h4>
+                    <p class="text-secondary text-small mb-md">
+                        Глубокий анализ показателей и трендов
+                    </p>
+                    <button class="btn btn-secondary btn-small">Просмотреть</button>
+                </div>
+                
+                <div class="card">
+                    <h3 style="font-size: 32px; margin-bottom: var(--spacing-xs);">📋</h3>
+                    <h4 class="mb-sm">Финансовые отчеты</h4>
+                    <p class="text-secondary text-small mb-md">
+                        Отчеты о финансовых показателях и бюджете
+                    </p>
+                    <button class="btn btn-secondary btn-small">Просмотреть</button>
+                </div>
+            </div>
+
+            <!-- Графики и метрики -->
+            <div class="grid mb-xl">
+                <div class="col-span-8">
+                    <div class="card mb-md">
+                        <h3 class="mb-lg">Выполнение задач по месяцам</h3>
+                        <div style="height: 300px; background: linear-gradient(135deg, var(--color-earth-light) 0%, var(--color-white) 100%); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: var(--color-text-light);">
+                            [График выполнения задач]
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-span-4">
+                    <div class="card">
+                        <h4 class="mb-md">Ключевые показатели</h4>
+                        <div class="flex flex-column gap-md">
+                            <div>
+                                <div class="flex flex-between mb-xs">
+                                    <span class="text-secondary">Выполнение плана</span>
+                                    <strong>98%</strong>
+                                </div>
+                                <div style="height: 8px; background: var(--color-earth-light); border-radius: var(--radius-full); overflow: hidden;">
+                                    <div style="height: 100%; width: 98%; background: var(--color-forest-deep);"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex flex-between mb-xs">
+                                    <span class="text-secondary">Активность</span>
+                                    <strong>87%</strong>
+                                </div>
+                                <div style="height: 8px; background: var(--color-earth-light); border-radius: var(--radius-full); overflow: hidden;">
+                                    <div style="height: 100%; width: 87%; background: var(--color-forest-medium);"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex flex-between mb-xs">
+                                    <span class="text-secondary">Эффективность</span>
+                                    <strong>92%</strong>
+                                </div>
+                                <div style="height: 8px; background: var(--color-earth-light); border-radius: var(--radius-full); overflow: hidden;">
+                                    <div style="height: 100%; width: 92%; background: var(--color-forest-deep);"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Список отчетов -->
+            <h2 class="mb-lg">Последние отчеты</h2>
+            <div class="grid">
+                <div class="col-span-8">
+                    <div class="card mb-md">
+                        <div class="flex flex-between mb-sm">
+                            <div>
+                                <h4>Еженедельный отчет за 11-17 марта</h4>
+                                <p class="text-caption">Операционный отчет • 17.03.2024</p>
+                            </div>
+                            <span class="badge badge-success">Опубликован</span>
+                        </div>
+                        <p class="text-secondary mb-md">
+                            Полный отчет о деятельности за неделю. Включает статистику по задачам, 
+                            проектам и ключевым показателям эффективности.
+                        </p>
+                        <div class="flex gap-sm">
+                            <button class="btn btn-primary btn-small">Открыть</button>
+                            <button class="btn btn-secondary btn-small">Скачать PDF</button>
+                            <button class="btn btn-secondary btn-small">Экспорт Excel</button>
+                        </div>
+                    </div>
+
+                    <div class="card mb-md">
+                        <div class="flex flex-between mb-sm">
+                            <div>
+                                <h4>Квартальный отчет Q1 2024</h4>
+                                <p class="text-caption">Аналитический отчет • 10.03.2024</p>
+                            </div>
+                            <span class="badge badge-primary">Важный</span>
+                        </div>
+                        <p class="text-secondary mb-md">
+                            Детальный анализ деятельности компании за первый квартал. 
+                            Включает сравнение с предыдущими периодами и прогнозы.
+                        </p>
+                        <div class="flex gap-sm">
+                            <button class="btn btn-primary btn-small">Открыть</button>
+                            <button class="btn btn-secondary btn-small">Скачать PDF</button>
+                            <button class="btn btn-secondary btn-small">Экспорт Excel</button>
+                        </div>
+                    </div>
+
+                    <div class="card mb-md">
+                        <div class="flex flex-between mb-sm">
+                            <div>
+                                <h4>Финансовый отчет за февраль</h4>
+                                <p class="text-caption">Финансовый отчет • 28.02.2024</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary mb-md">
+                            Отчет о финансовых показателях за февраль. Включает доходы, 
+                            расходы и анализ бюджета по проектам.
+                        </p>
+                        <div class="flex gap-sm">
+                            <button class="btn btn-primary btn-small">Открыть</button>
+                            <button class="btn btn-secondary btn-small">Скачать PDF</button>
+                            <button class="btn btn-secondary btn-small">Экспорт Excel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-4">
+                    <div class="card">
+                        <h4 class="mb-md">Фильтры</h4>
+                        <div class="form-group">
+                            <label class="form-label">Период</label>
+                            <select class="form-select">
+                                <option>Все периоды</option>
+                                <option>За неделю</option>
+                                <option>За месяц</option>
+                                <option>За квартал</option>
+                                <option>За год</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Тип отчета</label>
+                            <select class="form-select">
+                                <option>Все типы</option>
+                                <option>Операционные</option>
+                                <option>Аналитические</option>
+                                <option>Финансовые</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Статус</label>
+                            <select class="form-select">
+                                <option>Все статусы</option>
+                                <option>Опубликован</option>
+                                <option>Черновик</option>
+                                <option>В обработке</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;">Применить фильтры</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

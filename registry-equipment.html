@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реестр оборудования - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-left">
+                <a href="index.html" class="logo">ЛесХоз</a>
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Переключить тему">
+                    <span class="theme-icon theme-icon-sun">☀️</span>
+                    <span class="theme-icon theme-icon-moon">🌙</span>
+                </button>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">🏠 Главная</a></li>
+                <li class="nav-item">
+                    <a href="tools.html" class="nav-link active">🛠️ Инструментарий</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="tools-registries.html" class="dropdown-item active">Внутренние реестры</a></li>
+                        <li><a href="tools-documents.html" class="dropdown-item">Документы</a></li>
+                        <li><a href="tools-reports.html" class="dropdown-item">Отчеты</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="database.html" class="nav-link">🗄️ База данных</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="database.html" class="dropdown-item">Обзор</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section" id="equipmentRegistryPage">
+        <div class="container">
+            <a href="tools-registries.html" class="registry-back">← Внутренние реестры</a>
+
+            <div class="flex flex-between mb-xl flex-wrap gap-md">
+                <div>
+                    <h1>Реестр оборудования</h1>
+                    <p class="text-secondary">Учёт инструментов, техники и инвентаря с характеристиками и статусом</p>
+                </div>
+                <div class="flex gap-sm flex-wrap">
+                    <input type="text" class="form-input registry-search" id="equipmentSearch" placeholder="Поиск по названию, инв. №..." aria-label="Поиск оборудования">
+                    <button type="button" class="btn btn-primary" id="equipmentAddBtn">Добавить единицу</button>
+                </div>
+            </div>
+
+            <div class="grid grid-4 mb-lg" id="equipmentStats">
+                <div class="card text-center registry-stat-card" data-stat="total">
+                    <p class="text-caption mb-xs">Всего</p>
+                    <h3 id="eqStatTotal">0</h3>
+                    <p class="text-secondary text-small">единицы</p>
+                </div>
+                <div class="card text-center registry-stat-card" data-stat="working">
+                    <p class="text-caption mb-xs">В работе</p>
+                    <h3 id="eqStatWorking">0</h3>
+                    <p class="text-secondary text-small">исправно</p>
+                </div>
+                <div class="card text-center registry-stat-card" data-stat="repair">
+                    <p class="text-caption mb-xs">На ремонте</p>
+                    <h3 id="eqStatRepair">0</h3>
+                    <p class="text-secondary text-small">единицы</p>
+                </div>
+                <div class="card text-center registry-stat-card" data-stat="written_off">
+                    <p class="text-caption mb-xs">Списано</p>
+                    <h3 id="eqStatWrittenOff">0</h3>
+                    <p class="text-secondary text-small">архив</p>
+                </div>
+            </div>
+
+            <div class="card mb-lg">
+                <div class="flex gap-md flex-wrap" id="equipmentFilters">
+                    <button type="button" class="btn btn-ghost active-filter" data-category="all">Все категории</button>
+                    <button type="button" class="btn btn-ghost" data-category="hand">Ручной инструмент</button>
+                    <button type="button" class="btn btn-ghost" data-category="mechanization">Механизация</button>
+                    <button type="button" class="btn btn-ghost" data-category="transport">Транспорт</button>
+                    <button type="button" class="btn btn-ghost" data-category="ppe">СИЗ</button>
+                </div>
+            </div>
+
+            <div class="registry-carousel-wrapper" id="equipmentCarouselWrapper">
+                <button type="button" class="registry-carousel-btn registry-carousel-btn-prev" id="equipmentCarouselPrev" aria-label="Предыдущие карточки">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div class="registry-carousel-viewport" id="equipmentCarouselViewport">
+                    <div class="registry-carousel-track" id="equipmentRegistryGrid"></div>
+                </div>
+                <button type="button" class="registry-carousel-btn registry-carousel-btn-next" id="equipmentCarouselNext" aria-label="Следующие карточки">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+            <div class="registry-carousel-indicators" id="equipmentCarouselIndicators" aria-hidden="true"></div>
+            <p class="text-caption text-center mt-lg" id="equipmentEmpty" style="display: none;">Оборудование не найдено. Измените поиск или фильтр.</p>
+            <p class="text-caption text-center mt-md" id="equipmentCountLabel"></p>
+        </div>
+    </section>
+
+    <div class="modal modal--macos" id="equipmentDetailModal" role="dialog" aria-modal="true" aria-labelledby="equipmentDetailTitle" aria-hidden="true">
+        <div class="modal-content employee-detail-modal">
+            <button type="button" class="modal-close day-info-close" id="equipmentDetailClose" aria-label="Закрыть">&times;</button>
+            <div class="employee-detail-header">
+                <img class="employee-detail-photo registry-equipment-photo-lg" id="equipmentDetailPhoto" src="" alt="" width="120" height="120">
+                <div>
+                    <h2 id="equipmentDetailTitle"></h2>
+                    <p class="text-secondary" id="equipmentDetailInventory"></p>
+                    <span class="badge badge-primary mt-sm" id="equipmentDetailStatus"></span>
+                </div>
+            </div>
+            <div class="employee-detail-grid mb-lg">
+                <div><span class="text-caption">Категория</span><p id="equipmentDetailCategory"></p></div>
+                <div><span class="text-caption">Модель</span><p id="equipmentDetailModel"></p></div>
+                <div><span class="text-caption">Местоположение</span><p id="equipmentDetailLocation"></p></div>
+                <div><span class="text-caption">Ответственный</span><p id="equipmentDetailResponsible"></p></div>
+                <div><span class="text-caption">Дата поступления</span><p id="equipmentDetailAcquired"></p></div>
+                <div><span class="text-caption">Следующее ТО</span><p id="equipmentDetailMaintenance"></p></div>
+            </div>
+            <p class="text-secondary mb-lg" id="equipmentDetailDescription"></p>
+            <div class="flex gap-sm flex-wrap">
+                <button type="button" class="btn btn-primary" id="equipmentDetailReportBtn">Заявка на ремонт</button>
+                <button type="button" class="btn btn-secondary" id="equipmentDetailCloseBtn">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal modal--macos" id="equipmentAddModal" role="dialog" aria-modal="true" aria-labelledby="equipmentAddTitle" aria-hidden="true">
+        <div class="modal-content employee-add-modal">
+            <button type="button" class="modal-close day-info-close" id="equipmentAddClose" aria-label="Закрыть">&times;</button>
+            <h2 id="equipmentAddTitle" class="mb-lg">Добавить единицу</h2>
+            <form id="equipmentAddForm">
+                <div class="grid grid-2 gap-md">
+                    <div class="form-group">
+                        <label class="form-label" for="addEqName">Наименование</label>
+                        <input type="text" class="form-input" id="addEqName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addEqInventory">Инв. №</label>
+                        <input type="text" class="form-input" id="addEqInventory" required placeholder="EQ-0000">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addEqCategory">Категория</label>
+                        <select class="form-input" id="addEqCategory" required>
+                            <option value="hand">Ручной инструмент</option>
+                            <option value="mechanization">Механизация</option>
+                            <option value="transport">Транспорт</option>
+                            <option value="ppe">СИЗ</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addEqModel">Модель</label>
+                        <input type="text" class="form-input" id="addEqModel">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addEqLocation">Местоположение</label>
+                        <input type="text" class="form-input" id="addEqLocation" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addEqResponsible">Ответственный</label>
+                        <input type="text" class="form-input" id="addEqResponsible">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addEqStatus">Статус</label>
+                        <select class="form-input" id="addEqStatus" required>
+                            <option value="working">В работе</option>
+                            <option value="repair">На ремонте</option>
+                            <option value="warehouse">На складе</option>
+                            <option value="written_off">Списано</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-span-2">
+                        <label class="form-label" for="addEqPhotoUrl">URL фото (необязательно)</label>
+                        <input type="url" class="form-input" id="addEqPhotoUrl" placeholder="https://...">
+                    </div>
+                </div>
+                <div class="flex gap-sm flex-wrap mt-lg">
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                    <button type="button" class="btn btn-secondary" id="equipmentAddCancel">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

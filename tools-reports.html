@@ -1,0 +1,383 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчеты - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="index.html" class="logo">ЛесХоз</a>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">🏠 Главная</a></li>
+                <li class="nav-item">
+                    <a href="knowledge-base.html" class="nav-link">📚 Инструкции</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="knowledge-base.html" class="dropdown-item">Все категории</a></li>
+                        <li><a href="knowledge-base.html#safety" class="dropdown-item">Техника безопасности</a></li>
+                        <li><a href="knowledge-base.html#tools" class="dropdown-item">Работа с инструментами</a></li>
+                        <li><a href="knowledge-base.html#reforestation" class="dropdown-item">Лесовосстановление</a></li>
+                        <li><a href="knowledge-base.html#ecology" class="dropdown-item">Экология</a></li>
+                        <li><a href="knowledge-base.html#interactive" class="dropdown-item">Интерактивные инструкции</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">👤 Личный кабинет</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html" class="dropdown-item">Профиль</a></li>
+                        <li><a href="profile-schedule.html" class="dropdown-item">График смен</a></li>
+                        <li><a href="profile-achievements.html" class="dropdown-item">Достижения</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="tools.html" class="nav-link active">🛠️ Инструментарий</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="tools-registries.html" class="dropdown-item">Внутренние реестры</a></li>
+                        <li><a href="tools-documents.html" class="dropdown-item">Документы</a></li>
+                        <li><a href="tools-reports.html" class="dropdown-item active">Отчеты</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="database.html" class="nav-link">🗄️ База данных</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="database.html" class="dropdown-item">Обзор</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section" id="reportsPage">
+        <div class="container">
+            <div class="flex flex-between mb-xl flex-wrap gap-md">
+                <div>
+                    <h1>Отчеты</h1>
+                    <p class="text-secondary">Аналитика и отчетность по деятельности компании</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-large reports-glass-btn" id="createReportBtn" aria-label="Сформировать отчет">Сформировать отчет</button>
+            </div>
+
+            <!-- Фильтрация и сортировка -->
+            <div class="reports-filters-bar card card-compact mb-lg">
+                <div class="flex gap-md flex-wrap align-items-center">
+                    <div class="documents-search-wrap reports-search-wrap">
+                        <input type="text" class="form-input documents-search-input" id="reportsSearch" placeholder="Поиск по отчетам..." aria-label="Поиск по отчетам" autocomplete="off">
+                        <button type="button" class="documents-search-clear" id="reportsSearchClear" aria-label="Очистить поиск" hidden>&times;</button>
+                    </div>
+                    <select class="form-select" id="reportsSort" aria-label="Сортировка" style="min-width: 220px;">
+                        <option value="date-desc">Сортировать по дате (сначала новые)</option>
+                        <option value="date-asc">Сортировать по дате (сначала старые)</option>
+                        <option value="importance">Сортировать по важности</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Типы отчетов (карточки) -->
+            <div class="grid grid-3 mb-xl" id="reportsCardsGrid">
+                <div class="card reports-card" data-category="operational" data-title="Операционные отчеты">
+                    <div class="reports-card-header">
+                        <h3 class="reports-card-icon" aria-hidden="true">📊</h3>
+                        <button type="button" class="reports-context-trigger" aria-label="Дополнительные действия" title="Ещё">⋯</button>
+                        <div class="reports-context-menu" role="menu" aria-hidden="true">
+                            <button type="button" class="reports-context-item" data-action="pdf" role="menuitem">Скачать в PDF</button>
+                            <button type="button" class="reports-context-item" data-action="excel" role="menuitem">Экспорт в Excel</button>
+                            <button type="button" class="reports-context-item" data-action="email" role="menuitem">Отправить на почту</button>
+                        </div>
+                    </div>
+                    <h4 class="mb-sm">Операционные отчеты</h4>
+                    <p class="text-secondary text-small mb-md">Ежедневные и еженедельные отчеты о текущей деятельности</p>
+                    <button type="button" class="btn btn-secondary btn-small reports-view-btn reports-glass-btn" data-category="operational">Просмотреть</button>
+                </div>
+                <div class="card reports-card" data-category="analytical" data-title="Аналитические отчеты">
+                    <div class="reports-card-header">
+                        <h3 class="reports-card-icon" aria-hidden="true">📈</h3>
+                        <button type="button" class="reports-context-trigger" aria-label="Дополнительные действия" title="Ещё">⋯</button>
+                        <div class="reports-context-menu" role="menu" aria-hidden="true">
+                            <button type="button" class="reports-context-item" data-action="pdf" role="menuitem">Скачать в PDF</button>
+                            <button type="button" class="reports-context-item" data-action="excel" role="menuitem">Экспорт в Excel</button>
+                            <button type="button" class="reports-context-item" data-action="email" role="menuitem">Отправить на почту</button>
+                        </div>
+                    </div>
+                    <h4 class="mb-sm">Аналитические отчеты</h4>
+                    <p class="text-secondary text-small mb-md">Глубокий анализ показателей и трендов</p>
+                    <button type="button" class="btn btn-secondary btn-small reports-view-btn reports-glass-btn" data-category="analytical">Просмотреть</button>
+                </div>
+                <div class="card reports-card" data-category="financial" data-title="Финансовые отчеты">
+                    <div class="reports-card-header">
+                        <h3 class="reports-card-icon" aria-hidden="true">📋</h3>
+                        <button type="button" class="reports-context-trigger" aria-label="Дополнительные действия" title="Ещё">⋯</button>
+                        <div class="reports-context-menu" role="menu" aria-hidden="true">
+                            <button type="button" class="reports-context-item" data-action="pdf" role="menuitem">Скачать в PDF</button>
+                            <button type="button" class="reports-context-item" data-action="excel" role="menuitem">Экспорт в Excel</button>
+                            <button type="button" class="reports-context-item" data-action="email" role="menuitem">Отправить на почту</button>
+                        </div>
+                    </div>
+                    <h4 class="mb-sm">Финансовые отчеты</h4>
+                    <p class="text-secondary text-small mb-md">Отчеты о финансовых показателях и бюджете</p>
+                    <button type="button" class="btn btn-secondary btn-small reports-view-btn reports-glass-btn" data-category="financial">Просмотреть</button>
+                </div>
+            </div>
+
+            <!-- Детальный режим просмотра (скрыт по умолчанию) -->
+            <div class="reports-detail-view card mb-xl" id="reportsDetailView" style="display: none;">
+                <div class="flex flex-between align-items-center mb-lg">
+                    <h2 id="reportsDetailTitle">Операционные отчеты</h2>
+                    <button type="button" class="btn btn-ghost btn-small" id="reportsDetailClose" aria-label="Закрыть">✕ Закрыть</button>
+                </div>
+                <div id="reportsDetailContent"><!-- Таблица или график подставляются через JS --></div>
+            </div>
+
+            <!-- Сообщение при отсутствии отчетов -->
+            <div class="reports-empty-state card text-center" id="reportsEmptyState" style="display: none;">
+                <p class="text-secondary">Отчетов за выбранный период нет.</p>
+            </div>
+
+            <!-- Графики и метрики -->
+            <div class="grid mb-xl">
+                <div class="col-span-9 task-chart-tile">
+                    <div class="card mb-md">
+                        <div class="flex flex-between align-items-center flex-wrap gap-sm mb-lg">
+                            <h3 class="mb-0">Выполнение задач по месяцам</h3>
+                            <div class="task-chart-toolbar">
+                                <button type="button" class="btn btn-secondary btn-small task-chart-edit-btn" id="taskChartEditBtn" title="Редактировать данные">Редактировать</button>
+                                <button type="button" class="btn btn-ghost btn-small task-chart-reset-btn" id="taskChartResetBtn" title="Сбросить к примеру">Сбросить</button>
+                            </div>
+                        </div>
+                        <div class="task-chart-container" id="taskChartContainer">
+                            <div class="task-chart-canvas-wrap" id="taskChartCanvasWrap">
+                                <!-- Столбцы графика рисуются через JS -->
+                            </div>
+                            <div class="task-chart-edit-panel" id="taskChartEditPanel" style="display: none;">
+                                <p class="text-secondary text-small mb-md">Укажите процент выполнения по месяцам (0–100):</p>
+                                <div class="task-chart-edit-grid" id="taskChartEditGrid"></div>
+                                <div class="flex gap-sm mt-md">
+                                    <button type="button" class="btn btn-primary btn-small" id="taskChartApplyBtn">Применить</button>
+                                    <button type="button" class="btn btn-ghost btn-small" id="taskChartCancelEditBtn">Отмена</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-span-3">
+                    <div class="card">
+                        <h4 class="mb-md">Ключевые показатели</h4>
+                        <div class="flex flex-column gap-md" id="reportsKpiBlock">
+                            <div>
+                                <div class="flex flex-between mb-xs">
+                                    <span class="text-secondary">Выполнение плана</span>
+                                    <strong id="reportsKpiPlan">—</strong>
+                                </div>
+                                <div class="reports-kpi-bar"><div id="reportsKpiPlanBar" style="width: 0;"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex flex-between mb-xs">
+                                    <span class="text-secondary">Активность</span>
+                                    <strong id="reportsKpiActivity">—</strong>
+                                </div>
+                                <div class="reports-kpi-bar"><div id="reportsKpiActivityBar" style="width: 0;"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex flex-between mb-xs">
+                                    <span class="text-secondary">Эффективность</span>
+                                    <strong id="reportsKpiEfficiency">—</strong>
+                                </div>
+                                <div class="reports-kpi-bar"><div id="reportsKpiEfficiencyBar" style="width: 0;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ввод показателей за месяц -->
+            <div class="card mb-xl" id="monthlyMetricsBlock">
+                <div class="flex flex-between mb-lg flex-wrap gap-sm align-items-start">
+                    <div>
+                        <h3 class="mb-xs">Показатели за месяц</h3>
+                        <p class="text-secondary text-small mb-0">Учёт сырья, заготовки, посадок и других операционных данных</p>
+                        <p class="text-caption text-secondary mt-xs mb-0" id="monthlyDepartmentContext">Выберите отдел — на странице останутся только его данные</p>
+                        <p class="text-caption mb-0 mt-xs" id="monthlyExistingDataHint" hidden></p>
+                    </div>
+                </div>
+                <form id="monthlyMetricsForm" novalidate>
+                    <div class="grid grid-2 gap-md mb-md">
+                        <div class="form-group mb-0">
+                            <label class="form-label" for="monthlyReportMonth">Месяц</label>
+                            <input type="month" class="form-input" id="monthlyReportMonth" required aria-label="Месяц отчёта">
+                        </div>
+                        <div class="form-group mb-0">
+                            <label class="form-label" for="monthlyReportDepartment">Отдел</label>
+                            <select class="form-select" id="monthlyReportDepartment" required>
+                                <option value="">Выберите отдел</option>
+                                <option value="all">Все отделы</option>
+                                <option value="forest">Лесное хозяйство</option>
+                                <option value="ecology">Экология</option>
+                                <option value="admin">Администрация</option>
+                                <option value="tech">Технический отдел</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-md" id="monthlyMetricsGrid"></div>
+                    <div class="form-group mb-md">
+                        <label class="form-label" for="monthlyReportPhotos">Фото отчёта</label>
+                        <input type="file" class="form-input" id="monthlyReportPhotos" accept="image/jpeg,image/png,image/webp" multiple aria-label="Фото отчёта">
+                        <p class="text-caption text-secondary mt-xs mb-0">До 5 фото: JPG, PNG или WebP, до 10 МБ каждое</p>
+                        <div class="reports-photo-preview" id="monthlyPhotoPreview" hidden></div>
+                    </div>
+                    <div class="form-group mb-md">
+                        <label class="form-label" for="monthlyReportNote">Комментарий</label>
+                        <textarea class="form-input" id="monthlyReportNote" rows="2" placeholder="Дополнительные пояснения (необязательно)"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Сохранить показатели</button>
+                </form>
+            </div>
+
+            <!-- Список отчетов -->
+            <div class="flex flex-between mb-md align-items-center flex-wrap gap-sm">
+                <h2 class="mb-0">Последние отчеты</h2>
+                <span class="text-caption text-secondary" id="reportsListCount"></span>
+            </div>
+            <div class="grid">
+                <div class="col-span-8" id="reportsListContainer">
+                    <p class="text-secondary text-small">Загрузка отчётов…</p>
+                </div>
+
+                <div class="col-span-4">
+                    <div class="card">
+                        <h4 class="mb-md">Фильтры</h4>
+                        <div class="form-group">
+                            <label class="form-label" for="reportsDepartmentFilter">Отдел</label>
+                            <select class="form-select" id="reportsDepartmentFilter">
+                                <option value="">Все отделы</option>
+                                <option value="forest">Лесное хозяйство</option>
+                                <option value="ecology">Экология</option>
+                                <option value="admin">Администрация</option>
+                                <option value="tech">Технический отдел</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="reportsPeriodFilter">Период</label>
+                            <select class="form-select" id="reportsPeriodFilter">
+                                <option value="">Все периоды</option>
+                                <option value="week">За неделю</option>
+                                <option value="month">За месяц</option>
+                                <option value="quarter">За квартал</option>
+                                <option value="year">За год</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="reportsTypeFilter">Тип отчета</label>
+                            <select class="form-select" id="reportsTypeFilter">
+                                <option value="">Все типы</option>
+                                <option value="operational">Операционные</option>
+                                <option value="analytical">Аналитические</option>
+                                <option value="financial">Финансовые</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="reportsStatusFilter">Статус</label>
+                            <select class="form-select" id="reportsStatusFilter">
+                                <option value="">Все статусы</option>
+                                <option value="published">Опубликован</option>
+                                <option value="draft">Черновик</option>
+                                <option value="processing">В обработке</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn-primary" id="reportsApplyFiltersBtn" style="width: 100%;">Применить фильтры</button>
+                        <button type="button" class="btn btn-ghost btn-small mt-sm" id="reportsResetFiltersBtn" style="width: 100%;">Сбросить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно формирования отчета -->
+    <div class="modal" id="createReportModal" role="dialog" aria-labelledby="createReportModalTitle" aria-modal="true" style="display: none;">
+        <div class="modal-content">
+            <div class="flex flex-between mb-lg">
+                <h2 id="createReportModalTitle">Сформировать отчет</h2>
+                <button type="button" class="reports-modal-close" id="createReportModalClose" aria-label="Закрыть">×</button>
+            </div>
+            <form id="createReportForm" data-form-type="report">
+                <div class="form-group mb-md">
+                    <label class="form-label" for="reportPeriod">Период</label>
+                    <select class="form-select" id="reportPeriod" required>
+                        <option value="">Выберите период</option>
+                        <option value="week">За неделю</option>
+                        <option value="month">За месяц</option>
+                        <option value="quarter">За квартал</option>
+                        <option value="year">За год</option>
+                    </select>
+                </div>
+                <div class="form-group mb-md">
+                    <label class="form-label" for="reportDepartment">Отдел</label>
+                    <select class="form-select" id="reportDepartment" required>
+                        <option value="">Выберите отдел</option>
+                        <option value="all">Все отделы</option>
+                        <option value="forest">Лесное хозяйство</option>
+                        <option value="ecology">Экология</option>
+                        <option value="admin">Администрация</option>
+                        <option value="tech">Технический отдел</option>
+                    </select>
+                </div>
+                <div class="form-group mb-md">
+                    <label class="form-label" for="reportDataType">Тип данных</label>
+                    <select class="form-select" id="reportDataType" required>
+                        <option value="">Выберите тип</option>
+                        <option value="operational">Операционные</option>
+                        <option value="analytical">Аналитические</option>
+                        <option value="financial">Финансовые</option>
+                    </select>
+                </div>
+                <div class="form-group mb-md" id="reportMonthYearGroup" style="display: none;">
+                    <label class="form-label" for="reportMonthYear">Конкретный месяц</label>
+                    <input type="month" class="form-input" id="reportMonthYear" aria-label="Месяц отчёта">
+                </div>
+                <div id="reportMetricsSection" style="display: none;">
+                    <p class="text-secondary text-small mb-md">Укажите операционные показатели (можно заполнить частично):</p>
+                    <div class="mb-md" id="modalMetricsGrid"></div>
+                    <div class="form-group mb-md">
+                        <label class="form-label" for="reportNote">Комментарий</label>
+                        <textarea class="form-input" id="reportNote" rows="2" placeholder="Дополнительные пояснения"></textarea>
+                    </div>
+                </div>
+                <div class="form-group mb-md">
+                    <label class="form-label" for="modalReportPhotos">Фото отчёта</label>
+                    <input type="file" class="form-input" id="modalReportPhotos" accept="image/jpeg,image/png,image/webp" multiple aria-label="Фото отчёта">
+                    <p class="text-caption text-secondary mt-xs mb-0">До 5 фото: JPG, PNG или WebP, до 10 МБ каждое</p>
+                    <div class="reports-photo-preview" id="modalPhotoPreview" hidden></div>
+                </div>
+                <div class="flex gap-sm justify-end">
+                    <button type="button" class="btn btn-ghost" id="createReportCancel">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Сформировать</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Оверлей загрузки (скелетон/спиннер) -->
+    <div class="reports-loading-overlay" id="reportsLoadingOverlay" style="display: none;" aria-live="polite" aria-busy="true">
+        <div class="reports-loading-content card">
+            <div class="reports-spinner" aria-hidden="true"></div>
+            <p class="text-secondary mt-md">Генерация отчёта...</p>
+            <div class="reports-skeleton mt-lg">
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-left">
+                <a href="index.html" class="logo">ЛесХоз</a>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Главная</a></li>
+                <li><a href="employees.html" class="nav-link">Сотрудники</a></li>
+                <li><a href="documents.html" class="nav-link">Документы</a></li>
+                <li><a href="reports.html" class="nav-link">Отчеты</a></li>
+                <li><a href="settings.html" class="nav-link active">Настройки</a></li>
+                <li><a href="database.html" class="nav-link">База данных</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <h1 class="mb-xl">Настройки</h1>
+
+            <div class="grid">
+                <div class="col-span-3">
+                    <div class="card">
+                        <h4 class="mb-md">Разделы настроек</h4>
+                        <div class="flex flex-column gap-sm">
+                            <button class="btn btn-ghost active-filter" style="justify-content: flex-start;">👤 Профиль</button>
+                            <button class="btn btn-ghost" style="justify-content: flex-start;">🔔 Уведомления</button>
+                            <button class="btn btn-ghost" style="justify-content: flex-start;">🔒 Безопасность</button>
+                            <button class="btn btn-ghost" style="justify-content: flex-start;">🎨 Внешний вид</button>
+                            <button class="btn btn-ghost" style="justify-content: flex-start;">⚙️ Система</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-9">
+                    <!-- Профиль -->
+                    <div class="card mb-lg">
+                        <h3 class="mb-lg">Профиль пользователя</h3>
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Имя</label>
+                                <input type="text" class="form-input" value="Иванов Петр">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Фамилия</label>
+                                <input type="text" class="form-input" value="Иванов">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" value="petr.ivanov@leshoz.ru">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Телефон</label>
+                                <input type="tel" class="form-input" value="+7 (999) 123-45-67">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Должность</label>
+                                <input type="text" class="form-input" value="Руководитель отдела">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Отдел</label>
+                                <select class="form-select">
+                                    <option>Лесное хозяйство</option>
+                                    <option>Экология</option>
+                                    <option>Администрация</option>
+                                    <option>Технический отдел</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary mt-md">Сохранить изменения</button>
+                    </div>
+
+                    <!-- Уведомления -->
+                    <div class="card mb-lg">
+                        <h3 class="mb-lg">Уведомления</h3>
+                        <div class="flex flex-column gap-md">
+                            <div class="flex flex-between">
+                                <div>
+                                    <h4>Email уведомления</h4>
+                                    <p class="text-secondary text-small">Получать уведомления на email</p>
+                                </div>
+                                <label style="position: relative; display: inline-block; width: 50px; height: 28px;">
+                                    <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                                    <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--color-forest-deep); border-radius: 28px; transition: var(--transition-base);"></span>
+                                    <span style="position: absolute; content: ''; height: 22px; width: 22px; left: 3px; bottom: 3px; background-color: white; border-radius: 50%; transition: var(--transition-base);"></span>
+                                </label>
+                            </div>
+                            <div class="flex flex-between">
+                                <div>
+                                    <h4>Уведомления о задачах</h4>
+                                    <p class="text-secondary text-small">Получать уведомления о новых задачах</p>
+                                </div>
+                                <label style="position: relative; display: inline-block; width: 50px; height: 28px;">
+                                    <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                                    <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--color-forest-deep); border-radius: 28px; transition: var(--transition-base);"></span>
+                                    <span style="position: absolute; content: ''; height: 22px; width: 22px; left: 3px; bottom: 3px; background-color: white; border-radius: 50%; transition: var(--transition-base);"></span>
+                                </label>
+                            </div>
+                            <div class="flex flex-between">
+                                <div>
+                                    <h4>Уведомления о документах</h4>
+                                    <p class="text-secondary text-small">Получать уведомления о новых документах</p>
+                                </div>
+                                <label style="position: relative; display: inline-block; width: 50px; height: 28px;">
+                                    <input type="checkbox" style="opacity: 0; width: 0; height: 0;">
+                                    <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--color-earth-light); border-radius: 28px; transition: var(--transition-base);"></span>
+                                    <span style="position: absolute; content: ''; height: 22px; width: 22px; left: 3px; bottom: 3px; background-color: white; border-radius: 50%; transition: var(--transition-base);"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary mt-md">Сохранить настройки</button>
+                    </div>
+
+                    <!-- Безопасность -->
+                    <div class="card">
+                        <h3 class="mb-lg">Безопасность</h3>
+                        <div class="form-group">
+                            <label class="form-label">Текущий пароль</label>
+                            <input type="password" class="form-input" placeholder="Введите текущий пароль">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Новый пароль</label>
+                            <input type="password" class="form-input" placeholder="Введите новый пароль">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Подтвердите пароль</label>
+                            <input type="password" class="form-input" placeholder="Подтвердите новый пароль">
+                        </div>
+                        <button class="btn btn-primary">Изменить пароль</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

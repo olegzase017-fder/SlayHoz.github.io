@@ -1,0 +1,326 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инструкции - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-left">
+                <a href="index.html" class="logo">ЛесХоз</a>
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Переключить тему">
+                    <span class="theme-icon theme-icon-sun">☀️</span>
+                    <span class="theme-icon theme-icon-moon">🌙</span>
+                </button>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">🏠 Главная</a></li>
+                <li class="nav-item">
+                    <a href="knowledge-base.html" class="nav-link active">📚 Инструкции</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="knowledge-base.html" class="dropdown-item active">Все категории</a></li>
+                        <li><a href="#safety" class="dropdown-item">Техника безопасности</a></li>
+                        <li><a href="#tools" class="dropdown-item">Работа с инструментами</a></li>
+                        <li><a href="#reforestation" class="dropdown-item">Лесовосстановление</a></li>
+                        <li><a href="#ecology" class="dropdown-item">Экология</a></li>
+                        <li><a href="#interactive" class="dropdown-item">Интерактивные инструкции</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">👤 Личный кабинет</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html" class="dropdown-item">Профиль</a></li>
+                        <li><a href="profile-schedule.html" class="dropdown-item">График смен</a></li>
+                        <li><a href="profile-achievements.html" class="dropdown-item">Достижения</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="tools.html" class="nav-link">🛠️ Инструментарий</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="tools-registries.html" class="dropdown-item">Внутренние реестры</a></li>
+                        <li><a href="tools-documents.html" class="dropdown-item">Документы</a></li>
+                        <li><a href="tools-reports.html" class="dropdown-item">Отчеты</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="database.html" class="nav-link">🗄️ База данных</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="database.html" class="dropdown-item">Обзор</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <!-- Быстрый переход по страницам (в островке навигации) -->
+            <div class="kb-quick-nav kb-quick-nav-in-navbar">
+                <button class="kb-quick-nav-trigger" id="kbQuickNavTrigger" aria-label="Быстрый переход" title="Страницы сайта">📑</button>
+                <div class="kb-quick-nav-panel" id="kbQuickNavPanel" aria-hidden="true">
+                    <div class="kb-quick-nav-header">Быстрый переход</div>
+                    <nav class="kb-quick-nav-list">
+                        <a href="index.html">🏠 Главная</a>
+                        <a href="profile.html">👤 Профиль</a>
+                        <a href="profile-schedule.html">📅 График смен</a>
+                        <a href="profile-achievements.html">🏆 Достижения</a>
+                        <a href="tools-registries.html">📋 Реестры</a>
+                        <a href="tools-documents.html">📄 Документы</a>
+                        <a href="tools-reports.html">📊 Отчеты</a>
+                        <a href="database.html">🗄️ База данных</a>
+                        <a href="learning-center.html">🎓 Учебный центр</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <div class="flex flex-between mb-xl">
+                <div>
+                    <h1>Инструкции</h1>
+                    <p class="text-secondary">Учебные пособия, инструкции и справочные материалы</p>
+                </div>
+                <div class="flex gap-sm">
+                    <input type="text" class="form-input" id="kbSearchInput" placeholder="Поиск по инструкциям..." style="width: 300px;">
+                    <button class="btn btn-primary">Поиск</button>
+                </div>
+            </div>
+
+            <!-- Категории материалов с эффектом стопки -->
+            <div class="stack-carousel-wrapper mb-xl">
+                <button class="stack-carousel-btn stack-carousel-btn-prev" id="stackCarouselPrev" aria-label="Предыдущая карточка">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                </button>
+                
+                <div class="stack-carousel-container">
+                    <div class="stack-carousel" id="stackCarousel">
+                        <button type="button" class="stack-card" data-index="0" data-category="safety" aria-label="Техника безопасности — подробнее">
+                            <h3 style="font-size: 48px; margin-bottom: var(--spacing-sm);">🛡️</h3>
+                            <h3 class="mb-sm">Техника безопасности</h3>
+                            <p class="text-secondary text-small">Правила безопасности при работе в лесу</p>
+                            <span class="badge badge-primary mt-md">24 материала</span>
+                            <span class="stack-card-hint">Нажмите для подробностей</span>
+                        </button>
+
+                        <button type="button" class="stack-card" data-index="1" data-category="tools" aria-label="Работа с инструментами — подробнее">
+                            <h3 style="font-size: 48px; margin-bottom: var(--spacing-sm);">🔧</h3>
+                            <h3 class="mb-sm">Работа с инструментами</h3>
+                            <p class="text-secondary text-small">Инструкции по использованию оборудования</p>
+                            <span class="badge badge-primary mt-md">18 материалов</span>
+                            <span class="stack-card-hint">Нажмите для подробностей</span>
+                        </button>
+
+                        <button type="button" class="stack-card" data-index="2" data-category="reforestation" aria-label="Лесовосстановление — подробнее">
+                            <h3 style="font-size: 48px; margin-bottom: var(--spacing-sm);">🌲</h3>
+                            <h3 class="mb-sm">Лесовосстановление</h3>
+                            <p class="text-secondary text-small">Методы и техники восстановления леса</p>
+                            <span class="badge badge-primary mt-md">32 материала</span>
+                            <span class="stack-card-hint">Нажмите для подробностей</span>
+                        </button>
+
+                        <button type="button" class="stack-card" data-index="3" data-category="ecology" aria-label="Экология — подробнее">
+                            <h3 style="font-size: 48px; margin-bottom: var(--spacing-sm);">🌿</h3>
+                            <h3 class="mb-sm">Экология и охрана природы</h3>
+                            <p class="text-secondary text-small">Экологические нормы и правила</p>
+                            <span class="badge badge-primary mt-md">28 материалов</span>
+                            <span class="stack-card-hint">Нажмите для подробностей</span>
+                        </button>
+
+                        <button type="button" class="stack-card" data-index="4" data-category="regulations" aria-label="Нормативные документы — подробнее">
+                            <h3 style="font-size: 48px; margin-bottom: var(--spacing-sm);">📜</h3>
+                            <h3 class="mb-sm">Нормативные документы</h3>
+                            <p class="text-secondary text-small">Законы, регламенты и стандарты</p>
+                            <span class="badge badge-primary mt-md">45 материалов</span>
+                            <span class="stack-card-hint">Нажмите для подробностей</span>
+                        </button>
+
+                        <button type="button" class="stack-card" data-index="5" data-category="interactive" aria-label="Интерактивные инструкции — подробнее">
+                            <h3 style="font-size: 48px; margin-bottom: var(--spacing-sm);">🎯</h3>
+                            <h3 class="mb-sm">Интерактивные инструкции</h3>
+                            <p class="text-secondary text-small">Пошаговые гайды и симуляторы</p>
+                            <span class="badge badge-primary mt-md">12 материалов</span>
+                            <span class="stack-card-hint">Нажмите для подробностей</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <button class="stack-carousel-btn stack-carousel-btn-next" id="stackCarouselNext" aria-label="Следующая карточка">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                </button>
+                
+                <div class="stack-carousel-indicators" id="stackCarouselIndicators"></div>
+            </div>
+
+            <!-- Популярные материалы -->
+            <h2 class="mb-lg" id="kbPopular">Популярные материалы</h2>
+            <div class="grid">
+                <div class="col-span-8" id="kbArticlesList">
+                    <div class="card mb-md">
+                        <div class="flex flex-between mb-sm">
+                            <div>
+                                <h3>Регламент по технике безопасности в лесу</h3>
+                                <p class="text-caption">Техника безопасности • Обновлен 2 дня назад</p>
+                            </div>
+                            <span class="badge badge-primary">Популярное</span>
+                        </div>
+                        <p class="text-secondary mb-md">
+                            Полный регламент по соблюдению техники безопасности при работе 
+                            в лесных массивах. Включает правила работы с инструментами и оборудованием.
+                        </p>
+                        <div class="flex gap-sm">
+                            <a href="https://www.consultant.ru/document/cons_doc_LAW_372951/" class="btn btn-primary btn-small" target="_blank" rel="noopener noreferrer">Открыть</a>
+                            <span class="text-caption" style="margin-left: auto; align-self: center;">👁️ 234 просмотра</span>
+                        </div>
+                    </div>
+
+                    <div class="card mb-md">
+                        <div class="flex flex-between mb-sm">
+                            <div>
+                                <h3>Инструкция по посадке саженцев</h3>
+                                <p class="text-caption">Лесовосстановление • Обновлен 5 дней назад</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary mb-md">
+                            Пошаговая инструкция по правильной посадке саженцев различных пород деревьев. 
+                            Включает схемы и рекомендации по уходу.
+                        </p>
+                        <div class="flex gap-sm">
+                            <a href="https://welikepotato.ru/wp-content/uploads/2024/05/gost-r-material-posadochnyj-plodovyh-i-yagodnyh-kultur.tehnich.-usl._pervaya-red-ya.pdf" class="btn btn-primary btn-small" target="_blank" rel="noopener noreferrer">Открыть</a>
+                            <span class="text-caption" style="margin-left: auto; align-self: center;">👁️ 189 просмотров</span>
+                        </div>
+                    </div>
+
+                    <div class="card mb-md">
+                        <div class="flex flex-between mb-sm">
+                            <div>
+                                <h3>Работа с бензопилой: безопасность и техника</h3>
+                                <p class="text-caption">Работа с инструментами • Обновлен 1 неделю назад</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary mb-md">
+                            Подробное руководство по безопасной работе с бензопилой. 
+                            Включает технику работы, правила безопасности и обслуживание инструмента.
+                        </p>
+                        <div class="flex gap-sm">
+                            <a href="https://normativ.kontur.ru/document?moduleId=1&documentId=501429" class="btn btn-primary btn-small" target="_blank" rel="noopener noreferrer">Открыть</a>
+                            <span class="text-caption" style="margin-left: auto; align-self: center;">👁️ 156 просмотров</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-4">
+                    <div class="card mb-md">
+                        <h4 class="mb-md">Быстрый доступ</h4>
+                        <div class="flex flex-column gap-sm">
+                            <a href="#safety" class="btn btn-secondary" style="justify-content: flex-start;">🛡️ Техника безопасности</a>
+                            <a href="#tools" class="btn btn-secondary" style="justify-content: flex-start;">🔧 Инструменты</a>
+                            <a href="#interactive" class="btn btn-secondary" style="justify-content: flex-start;">🎯 Интерактивные инструкции</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Интерактивные инструкции -->
+            <div id="interactive" class="mt-xl">
+                <h2 class="mb-lg">Интерактивные инструкции</h2>
+                <div class="grid grid-3">
+                    <div class="card interactive-card">
+                        <h4 class="mb-sm">🎯 Пошаговый гайд: Посадка саженцев</h4>
+                        <p class="text-secondary text-small mb-md">
+                            Интерактивный пошаговый гайд с проверкой знаний на каждом этапе.
+                        </p>
+                        <a href="https://rutube.ru/video/7c7dabe7c1c5015101b1830a71329e50/" 
+                           target="_blank" 
+                           rel="noopener noreferrer" 
+                           class="btn btn-primary btn-small interactive-btn">Начать обучение</a>
+                    </div>
+
+                    <div class="card interactive-card">
+                        <h4 class="mb-sm">🎥 Видео-инструкция: Работа с бензопилой</h4>
+                        <p class="text-secondary text-small mb-md">
+                            Видеоурок с демонстрацией правильной техники работы.
+                        </p>
+                        <a href="https://rutube.ru/video/e7b562bd277afeab505cefef3058c7b7/" 
+                           target="_blank" 
+                           rel="noopener noreferrer" 
+                           class="btn btn-primary btn-small interactive-btn">Смотреть видео</a>
+                    </div>
+
+                    <div class="card interactive-card">
+                        <h4 class="mb-sm">🎮 Симулятор: Техника безопасности</h4>
+                        <p class="text-secondary text-small mb-md">
+                            Интерактивный симулятор для отработки навыков безопасности.
+                        </p>
+                        <a href="https://трисмены.рф/" 
+                           target="_blank" 
+                           rel="noopener noreferrer" 
+                           class="btn btn-primary btn-small interactive-btn">Запустить симулятор</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подробности категории (стопка карточек) -->
+    <div class="modal modal--macos" id="stackCategoryModal" role="dialog" aria-modal="true" aria-labelledby="stackModalTitle" aria-hidden="true">
+        <div class="modal-content stack-category-modal">
+            <button type="button" class="modal-close day-info-close" id="stackModalClose" aria-label="Закрыть">&times;</button>
+            <div class="stack-modal-icon" id="stackModalIcon" aria-hidden="true"></div>
+            <h2 id="stackModalTitle"></h2>
+            <p class="text-secondary mb-md" id="stackModalSubtitle"></p>
+            <p class="mb-md" id="stackModalDescription"></p>
+            <h4 class="mb-sm">В разделе:</h4>
+            <ul class="stack-modal-topics mb-lg" id="stackModalTopics"></ul>
+            <div class="flex gap-sm flex-wrap">
+                <button type="button" class="btn btn-primary" id="stackModalGoBtn">Смотреть материалы</button>
+                <a href="#" class="btn btn-secondary" id="stackModalExtraLink" style="display:none;">Учебный центр</a>
+                <button type="button" class="btn btn-secondary" id="stackModalCloseBtn">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подробности темы (интерактив) -->
+    <div class="modal modal--macos" id="stackTopicModal" role="dialog" aria-modal="true" aria-labelledby="stackTopicTitle" aria-hidden="true">
+        <div class="modal-content stack-topic-modal">
+            <button type="button" class="modal-close day-info-close" id="stackTopicClose" aria-label="Закрыть">&times;</button>
+            <p class="text-caption mb-sm" id="stackTopicBreadcrumb"></p>
+            <h2 id="stackTopicTitle" class="mb-md"></h2>
+            <div id="stackTopicBody" class="stack-topic-body mb-lg"></div>
+            <div class="flex gap-sm flex-wrap" id="stackTopicActions"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="knowledge-content.js"></script>
+    <script src="script.js"></script>
+    <script>
+        (function() {
+            var trigger = document.getElementById('kbQuickNavTrigger');
+            var panel = document.getElementById('kbQuickNavPanel');
+            if (trigger && panel) {
+                trigger.addEventListener('click', function() {
+                    var open = panel.classList.toggle('is-open');
+                    panel.setAttribute('aria-hidden', !open);
+                });
+                document.addEventListener('click', function(e) {
+                    if (!panel.contains(e.target) && !trigger.contains(e.target)) {
+                        panel.classList.remove('is-open');
+                        panel.setAttribute('aria-hidden', 'true');
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

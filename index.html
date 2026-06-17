@@ -1,0 +1,385 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛесХоз - Внутренний портал</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-left">
+                <a href="index.html" class="logo">ЛесХоз</a>
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Переключить тему">
+                    <span class="theme-icon theme-icon-sun">☀️</span>
+                    <span class="theme-icon theme-icon-moon">🌙</span>
+                </button>
+            </div>
+            <div class="nav-right">
+                <div class="nav-auth" id="navAuth">
+                    <!-- Информация об аккаунте (показывается если авторизован) -->
+                    <div class="user-account" id="userAccount" style="display: none;">
+                        <div class="user-account-dropdown">
+                            <button class="user-account-link" id="userAccountToggle" onclick="toggleUserMenu()">
+                                <div class="user-avatar-small" id="userAvatarSmall">
+                                    <span class="user-avatar-initials" id="userAvatarInitials">ИП</span>
+                                </div>
+                                <span class="user-name" id="userName">Иванов П.С.</span>
+                                <span class="user-menu-arrow">▼</span>
+                            </button>
+                            <div class="user-dropdown-menu" id="userDropdownMenu" style="display: none;">
+                                <a href="profile.html" class="user-dropdown-item">
+                                    <span>👤</span> Профиль
+                                </a>
+                                <button class="user-dropdown-item" onclick="logout()">
+                                    <span>🚪</span> Выход
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Кнопки входа (показываются если не авторизован) -->
+                    <div class="auth-buttons" id="authButtons">
+                        <a href="login.html" class="btn btn-secondary btn-small">Вход</a>
+                        <a href="register.html" class="btn btn-primary btn-small">Регистрация</a>
+                    </div>
+                </div>
+                <div class="nav-menu-dropdown">
+                    <button class="nav-menu-toggle-btn" onclick="toggleNavDropdown()" aria-label="Меню">
+                        <span class="menu-icon">☰</span>
+                    </button>
+                    <ul class="nav-menu-dropdown-list" id="navDropdown">
+                        <li><a href="index.html" class="dropdown-item">🏠 Главная</a></li>
+                        <li class="dropdown-section">
+                            <span class="dropdown-section-title">📚 Инструкции</span>
+                            <ul class="dropdown-submenu">
+                                <li><a href="knowledge-base.html" class="dropdown-item">Все категории</a></li>
+                                <li><a href="learning-center.html" class="dropdown-item">Учебный центр</a></li>
+                                <li><a href="knowledge-base.html#safety" class="dropdown-item">Техника безопасности</a></li>
+                                <li><a href="knowledge-base.html#tools" class="dropdown-item">Работа с инструментами</a></li>
+                                <li><a href="knowledge-base.html#reforestation" class="dropdown-item">Лесовосстановление</a></li>
+                                <li><a href="knowledge-base.html#ecology" class="dropdown-item">Экология</a></li>
+                                <li><a href="knowledge-base.html#interactive" class="dropdown-item">Интерактивные инструкции</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-section">
+                            <span class="dropdown-section-title">👤 Личный кабинет</span>
+                            <ul class="dropdown-submenu">
+                                <li><a href="profile.html" class="dropdown-item">Профиль</a></li>
+                                <li><a href="profile-schedule.html" class="dropdown-item">График смен</a></li>
+                                <li><a href="profile-achievements.html" class="dropdown-item">Достижения</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-section">
+                            <span class="dropdown-section-title">🛠️ Инструментарий</span>
+                            <ul class="dropdown-submenu">
+                                <li><a href="tools-registries.html" class="dropdown-item">Внутренние реестры</a></li>
+                                <li><a href="tools-documents.html" class="dropdown-item">Документы</a></li>
+                                <li><a href="tools-reports.html" class="dropdown-item">Отчеты</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-section">
+                            <span class="dropdown-section-title">🗄️ База данных</span>
+                            <ul class="dropdown-submenu">
+                                <li><a href="database.html" class="dropdown-item">Обзор</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <!-- Мобильное меню -->
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link">🏠 Главная</a></li>
+            <li class="nav-item">
+                <a href="knowledge-base.html" class="nav-link">📚 Инструкции</a>
+                <ul class="dropdown-menu">
+                    <li><a href="knowledge-base.html" class="dropdown-item">Все категории</a></li>
+                    <li><a href="learning-center.html" class="dropdown-item">Учебный центр</a></li>
+                    <li><a href="knowledge-base.html#safety" class="dropdown-item">Техника безопасности</a></li>
+                    <li><a href="knowledge-base.html#tools" class="dropdown-item">Работа с инструментами</a></li>
+                    <li><a href="knowledge-base.html#reforestation" class="dropdown-item">Лесовосстановление</a></li>
+                    <li><a href="knowledge-base.html#ecology" class="dropdown-item">Экология</a></li>
+                    <li><a href="knowledge-base.html#interactive" class="dropdown-item">Интерактивные инструкции</a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                <a href="profile.html" class="nav-link">👤 Личный кабинет</a>
+                <ul class="dropdown-menu">
+                    <li><a href="profile.html" class="dropdown-item">Профиль</a></li>
+                    <li><a href="profile-schedule.html" class="dropdown-item">График смен</a></li>
+                    <li><a href="profile-achievements.html" class="dropdown-item">Достижения</a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                <a href="tools.html" class="nav-link">🛠️ Инструментарий</a>
+                <ul class="dropdown-menu">
+                    <li><a href="tools-registries.html" class="dropdown-item">Внутренние реестры</a></li>
+                    <li><a href="tools-documents.html" class="dropdown-item">Документы</a></li>
+                    <li><a href="tools-reports.html" class="dropdown-item">Отчеты</a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                <a href="database.html" class="nav-link">🗄️ База данных</a>
+                <ul class="dropdown-menu">
+                    <li><a href="database.html" class="dropdown-item">Обзор</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Главная секция -->
+    <section class="section-hero">
+        <div class="container">
+            <div class="grid">
+                <div class="col-span-8">
+                    <h1 class="hero-title fade-in">Добро пожаловать в ЛесХоз</h1>
+                    <p class="text-large fade-in" style="animation-delay: 0.1s;">
+                        Внутренний портал для сотрудников. Все инструменты, знания и информация в одном месте.
+                    </p>
+                    <div class="flex gap-md mt-lg fade-in" style="animation-delay: 0.2s;">
+                        <a href="knowledge-base.html" class="btn btn-primary btn-large">Инструкции</a>
+                        <a href="tools.html" class="btn btn-secondary btn-large">Инструментарий</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Новости компании -->
+    <section class="section">
+        <div class="container">
+            <div class="flex flex-between mb-xl">
+                <h2>Новости компании</h2>
+            </div>
+            <div class="grid grid-3">
+                <div class="card">
+                    <span class="badge badge-primary mb-sm">Важное</span>
+                    <h3 class="mb-sm">Обновление системы отчетности</h3>
+                    <p class="text-secondary text-small mb-md">
+                        Внедрена новая система автоматической генерации отчетов. 
+                        Теперь отчеты формируются в два раза быстрее.
+                    </p>
+                    <p class="text-caption">2 дня назад</p>
+                </div>
+                <div class="card">
+                    <span class="badge badge-success mb-sm">Новое</span>
+                    <h3 class="mb-sm">Новый проект: Лесовосстановление</h3>
+                    <p class="text-secondary text-small mb-md">
+                        Запущен новый проект по восстановлению лесных массивов 
+                        в северном регионе. Требуется участие 15 сотрудников.
+                    </p>
+                    <p class="text-caption">5 дней назад</p>
+                </div>
+                <div class="card">
+                    <span class="badge mb-sm">Информация</span>
+                    <h3 class="mb-sm">Обновление документации</h3>
+                    <p class="text-secondary text-small mb-md">
+                        Обновлены инструкции по технике безопасности 
+                        и регламенты работы в лесу.
+                    </p>
+                    <p class="text-caption">1 неделя назад</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Фото-карусель -->
+    <section class="section" style="background-color: var(--color-earth-light);">
+        <div class="container">
+            <div class="flex flex-between mb-xl" style="flex-wrap: wrap; gap: var(--spacing-md); align-items: center;">
+                <h2 class="text-center mb-0" style="flex: 1; min-width: 200px;">Фотогалерея</h2>
+                <label class="btn btn-primary btn-small" style="cursor: pointer; margin: 0;">
+                    📤 Добавить фото
+                    <input type="file" id="mainPhotoCarouselInput" accept="image/*" multiple style="display: none;">
+                </label>
+            </div>
+            <div class="main-photo-carousel-wrapper">
+                <button class="main-photo-carousel-btn main-photo-carousel-btn-prev" id="mainPhotoCarouselPrev" aria-label="Предыдущий" disabled>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div class="main-photo-carousel-container">
+                    <div class="main-photo-carousel" id="mainPhotoCarousel">
+                        <div class="main-photo-carousel-empty" id="mainPhotoCarouselEmpty">
+                            <span class="main-photo-empty-icon">📷</span>
+                            <p>Пока нет загруженных фото</p>
+                            <p class="text-caption">Нажмите «Добавить фото» и выберите изображения</p>
+                        </div>
+                        <div class="main-photo-carousel-track" id="mainPhotoCarouselTrack" style="display: none;"></div>
+                    </div>
+                </div>
+                <button class="main-photo-carousel-btn main-photo-carousel-btn-next" id="mainPhotoCarouselNext" aria-label="Следующий" disabled>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+            <div class="main-photo-carousel-indicators" id="mainPhotoCarouselIndicators"></div>
+        </div>
+    </section>
+
+    <!-- Быстрые ссылки -->
+    <section class="section">
+        <div class="container">
+            <h2 class="mb-xl">Быстрые ссылки</h2>
+            <div class="grid grid-4">
+                <a href="knowledge-base.html" class="card card-hover text-center" style="text-decoration: none; color: inherit;">
+                    <h3 style="font-size: 32px; margin-bottom: var(--spacing-xs);">📚</h3>
+                    <h4>Инструкции</h4>
+                    <p class="text-secondary text-small">Учебные материалы и инструкции</p>
+                </a>
+                
+                <a href="profile.html" class="card card-hover text-center" style="text-decoration: none; color: inherit;">
+                    <h3 style="font-size: 32px; margin-bottom: var(--spacing-xs);">👤</h3>
+                    <h4>Личный кабинет</h4>
+                    <p class="text-secondary text-small">Профиль и график смен</p>
+                </a>
+                
+                <a href="tools-registries.html" class="card card-hover text-center" style="text-decoration: none; color: inherit;">
+                    <h3 style="font-size: 32px; margin-bottom: var(--spacing-xs);">📋</h3>
+                    <h4>Реестры</h4>
+                    <p class="text-secondary text-small">Внутренние реестры компании</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+    (function() {
+        var STORAGE_KEY = 'mainPhotoCarousel';
+        const MAX_ITEMS = 30;
+        const MAX_IMAGE_SIZE = 3 * 1024 * 1024;
+
+        let mainPhotoData = [];
+        let mainPhotoIndex = 0;
+
+        function loadMainPhotos() {
+            try {
+                var stored = localStorage.getItem(STORAGE_KEY);
+                if (!stored) { mainPhotoData = []; return; }
+                var parsed = JSON.parse(stored);
+                mainPhotoData = Array.isArray(parsed) ? parsed.filter(function(item) {
+                    return item && item.data && typeof item.data === 'string' && item.data.indexOf('data:image') === 0;
+                }) : [];
+            } catch (e) { mainPhotoData = []; }
+        }
+
+        function saveMainPhotos() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(mainPhotoData));
+        }
+
+        function renderMainPhotoCarousel() {
+            const track = document.getElementById('mainPhotoCarouselTrack');
+            const empty = document.getElementById('mainPhotoCarouselEmpty');
+            const prevBtn = document.getElementById('mainPhotoCarouselPrev');
+            const nextBtn = document.getElementById('mainPhotoCarouselNext');
+            const indicators = document.getElementById('mainPhotoCarouselIndicators');
+
+            if (mainPhotoData.length === 0) {
+                if (empty) empty.style.display = 'flex';
+                if (track) { track.style.display = 'none'; track.innerHTML = ''; }
+                if (prevBtn) prevBtn.disabled = true;
+                if (nextBtn) nextBtn.disabled = true;
+                if (indicators) indicators.innerHTML = '';
+                return;
+            }
+
+            if (empty) empty.style.display = 'none';
+            if (track) {
+                track.style.display = 'flex';
+                track.style.width = (mainPhotoData.length * 100) + '%';
+                var slideWidth = (100 / mainPhotoData.length) + '%';
+                track.innerHTML = mainPhotoData.map(function(item, i) {
+                    return '<div class="main-photo-slide" data-index="' + i + '" style="width:' + slideWidth + ';min-width:' + slideWidth + '">' +
+                        '<button class="main-photo-slide-delete" data-index="' + i + '" aria-label="Удалить" title="Удалить">✕</button>' +
+                        '<img src="' + item.data + '" alt="Фото" class="main-photo-slide-img">' +
+                        '</div>';
+                }).join('');
+                track.querySelectorAll('.main-photo-slide-delete').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const idx = parseInt(this.dataset.index);
+                        mainPhotoData.splice(idx, 1);
+                        saveMainPhotos();
+                        mainPhotoIndex = Math.min(mainPhotoIndex, Math.max(0, mainPhotoData.length - 1));
+                        renderMainPhotoCarousel();
+                    });
+                });
+            }
+
+            mainPhotoIndex = Math.min(mainPhotoIndex, Math.max(0, mainPhotoData.length - 1));
+            if (prevBtn) prevBtn.disabled = mainPhotoIndex <= 0;
+            if (nextBtn) nextBtn.disabled = mainPhotoIndex >= mainPhotoData.length - 1;
+            goToMainPhoto(mainPhotoIndex);
+
+            if (indicators) {
+                indicators.innerHTML = mainPhotoData.map((_, i) =>
+                    '<button class="main-photo-indicator' + (i === mainPhotoIndex ? ' active' : '') + '" data-index="' + i + '" aria-label="Слайд ' + (i + 1) + '"></button>'
+                ).join('');
+                indicators.querySelectorAll('.main-photo-indicator').forEach(btn => {
+                    btn.addEventListener('click', () => goToMainPhoto(parseInt(btn.dataset.index)));
+                });
+            }
+        }
+
+        function goToMainPhoto(index) {
+            if (mainPhotoData.length === 0) return;
+            mainPhotoIndex = Math.max(0, Math.min(index, mainPhotoData.length - 1));
+            const track = document.getElementById('mainPhotoCarouselTrack');
+            const n = mainPhotoData.length;
+            const offset = n > 0 ? (mainPhotoIndex / n) * 100 : 0;
+            if (track) track.style.transform = 'translateX(-' + offset + '%)';
+            document.querySelectorAll('.main-photo-indicator').forEach((el, i) => el.classList.toggle('active', i === mainPhotoIndex));
+            const prevBtn = document.getElementById('mainPhotoCarouselPrev');
+            const nextBtn = document.getElementById('mainPhotoCarouselNext');
+            if (prevBtn) prevBtn.disabled = mainPhotoIndex <= 0;
+            if (nextBtn) nextBtn.disabled = mainPhotoIndex >= mainPhotoData.length - 1;
+        }
+
+        var inputEl = document.getElementById('mainPhotoCarouselInput');
+        if (inputEl) {
+            inputEl.addEventListener('change', function() {
+                var files = Array.from(this.files || []).filter(function(f) { return f.type.indexOf('image/') === 0; });
+                if (files.length === 0) return;
+                var added = 0;
+                files.forEach(function(file) {
+                    if (mainPhotoData.length >= MAX_ITEMS) return;
+                    if (file.size > MAX_IMAGE_SIZE) return;
+                    var reader = new FileReader();
+                    reader.onload = function() {
+                        mainPhotoData.push({ data: reader.result, name: file.name });
+                        added++;
+                        saveMainPhotos();
+                        renderMainPhotoCarousel();
+                        if (typeof showNotification === 'function') showNotification('Фото добавлено', 'success');
+                    };
+                    reader.onerror = function() {
+                        if (typeof showNotification === 'function') showNotification('Ошибка загрузки: ' + file.name, 'error');
+                    };
+                    reader.readAsDataURL(file);
+                });
+                this.value = '';
+            });
+        }
+
+        var prevBtn = document.getElementById('mainPhotoCarouselPrev');
+        var nextBtn = document.getElementById('mainPhotoCarouselNext');
+        if (prevBtn) prevBtn.addEventListener('click', function() { goToMainPhoto(mainPhotoIndex - 1); });
+        if (nextBtn) nextBtn.addEventListener('click', function() { goToMainPhoto(mainPhotoIndex + 1); });
+
+        loadMainPhotos();
+        renderMainPhotoCarousel();
+    })();
+    });
+    </script>
+</body>
+</html>

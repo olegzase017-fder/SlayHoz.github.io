@@ -1,0 +1,207 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реестр участков - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-left">
+                <a href="index.html" class="logo">ЛесХоз</a>
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Переключить тему">
+                    <span class="theme-icon theme-icon-sun">☀️</span>
+                    <span class="theme-icon theme-icon-moon">🌙</span>
+                </button>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">🏠 Главная</a></li>
+                <li class="nav-item">
+                    <a href="tools.html" class="nav-link active">🛠️ Инструментарий</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="tools-registries.html" class="dropdown-item active">Внутренние реестры</a></li>
+                        <li><a href="tools-documents.html" class="dropdown-item">Документы</a></li>
+                        <li><a href="tools-reports.html" class="dropdown-item">Отчеты</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="database.html" class="nav-link">🗄️ База данных</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="database.html" class="dropdown-item">Обзор</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section" id="plotsRegistryPage">
+        <div class="container">
+            <a href="tools-registries.html" class="registry-back">← Внутренние реестры</a>
+
+            <div class="flex flex-between mb-xl flex-wrap gap-md">
+                <div>
+                    <h1>Реестр участков</h1>
+                    <p class="text-secondary">Лесные участки: местоположение, площадь, состояние и ответственные</p>
+                </div>
+                <div class="flex gap-sm flex-wrap">
+                    <input type="text" class="form-input registry-search" id="plotsSearch" placeholder="Поиск по названию, кадастру..." aria-label="Поиск участков">
+                    <button type="button" class="btn btn-primary" id="plotsAddBtn">Добавить участок</button>
+                </div>
+            </div>
+
+            <div class="grid grid-4 mb-lg" id="plotsStats">
+                <div class="card text-center registry-stat-card" data-stat="total">
+                    <p class="text-caption mb-xs">Всего</p>
+                    <h3 id="plotsStatTotal">0</h3>
+                    <p class="text-secondary text-small">участков</p>
+                </div>
+                <div class="card text-center registry-stat-card registry-stat-card--highlight" data-stat="area">
+                    <p class="text-caption mb-xs">Общая площадь</p>
+                    <h3 id="plotsStatArea">0</h3>
+                    <p class="text-secondary text-small">га</p>
+                </div>
+                <div class="card text-center registry-stat-card" data-stat="coniferous">
+                    <p class="text-caption mb-xs">Хвойные</p>
+                    <h3 id="plotsStatConiferous">0</h3>
+                    <p class="text-secondary text-small">участков</p>
+                </div>
+                <div class="card text-center registry-stat-card" data-stat="deciduous">
+                    <p class="text-caption mb-xs">Лиственные</p>
+                    <h3 id="plotsStatDeciduous">0</h3>
+                    <p class="text-secondary text-small">участков</p>
+                </div>
+            </div>
+
+            <div class="card mb-lg">
+                <div class="flex gap-md flex-wrap" id="plotsStateFilters">
+                    <button type="button" class="btn btn-ghost active-filter" data-state="all">Все состояния</button>
+                    <button type="button" class="btn btn-ghost" data-state="normal">Норма</button>
+                    <button type="button" class="btn btn-ghost" data-state="care">Требует ухода</button>
+                    <button type="button" class="btn btn-ghost" data-state="restoration">Восстановление</button>
+                    <button type="button" class="btn btn-ghost" data-state="reserve">Заповедная зона</button>
+                </div>
+            </div>
+
+            <div class="registry-carousel-wrapper" id="plotsCarouselWrapper">
+                <button type="button" class="registry-carousel-btn registry-carousel-btn-prev" id="plotsCarouselPrev" aria-label="Предыдущие участки">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div class="registry-carousel-viewport" id="plotsCarouselViewport">
+                    <div class="registry-carousel-track" id="plotsRegistryGrid"></div>
+                </div>
+                <button type="button" class="registry-carousel-btn registry-carousel-btn-next" id="plotsCarouselNext" aria-label="Следующие участки">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+            <div class="registry-carousel-indicators" id="plotsCarouselIndicators" aria-hidden="true"></div>
+            <p class="text-caption text-center mt-lg" id="plotsEmpty" style="display: none;">Участки не найдены. Измените поиск или фильтр.</p>
+            <p class="text-caption text-center mt-md" id="plotsCountLabel"></p>
+        </div>
+    </section>
+
+    <div class="modal modal--macos" id="plotDetailModal" role="dialog" aria-modal="true" aria-labelledby="plotDetailTitle" aria-hidden="true">
+        <div class="modal-content plot-detail-modal">
+            <button type="button" class="modal-close day-info-close" id="plotDetailClose" aria-label="Закрыть">&times;</button>
+            <div class="plot-detail-hero">
+                <img id="plotDetailPhoto" src="" alt="" class="plot-detail-hero-img">
+                <div class="plot-detail-hero-overlay">
+                    <span class="badge" id="plotDetailStatus"></span>
+                </div>
+            </div>
+            <h2 id="plotDetailTitle" class="mb-sm"></h2>
+            <p class="text-secondary mb-md" id="plotDetailCadastre"></p>
+            <div class="employee-detail-grid mb-lg">
+                <div><span class="text-caption">Площадь</span><p id="plotDetailArea"></p></div>
+                <div><span class="text-caption">Тип леса</span><p id="plotDetailForest"></p></div>
+                <div><span class="text-caption">Район</span><p id="plotDetailDistrict"></p></div>
+                <div><span class="text-caption">Ответственный</span><p id="plotDetailResponsible"></p></div>
+                <div><span class="text-caption">Последний осмотр</span><p id="plotDetailInspection"></p></div>
+                <div><span class="text-caption">Плотность древостоя</span><p id="plotDetailDensity"></p></div>
+            </div>
+            <div class="plot-detail-map card card-compact mb-lg" id="plotDetailMap">
+                <p class="text-caption mb-xs">Местоположение</p>
+                <p class="text-small" id="plotDetailCoords">—</p>
+            </div>
+            <p class="text-secondary mb-md" id="plotDetailDescription"></p>
+            <div class="plot-restoration-bar mb-lg" id="plotDetailRestoration" style="display: none;">
+                <div class="flex flex-between mb-xs">
+                    <span class="text-small">Ход восстановления</span>
+                    <span class="text-small" id="plotDetailRestorationPct"></span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="plotDetailRestorationFill"></div></div>
+            </div>
+            <div class="flex gap-sm flex-wrap">
+                <button type="button" class="btn btn-primary" id="plotDetailInspectBtn">Запланировать осмотр</button>
+                <button type="button" class="btn btn-secondary" id="plotDetailMapBtn">Показать на карте</button>
+                <button type="button" class="btn btn-secondary" id="plotDetailCloseBtn">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal modal--macos" id="plotAddModal" role="dialog" aria-modal="true" aria-labelledby="plotAddTitle" aria-hidden="true">
+        <div class="modal-content employee-add-modal">
+            <button type="button" class="modal-close day-info-close" id="plotAddClose" aria-label="Закрыть">&times;</button>
+            <h2 id="plotAddTitle" class="mb-lg">Добавить участок</h2>
+            <form id="plotAddForm">
+                <div class="grid grid-2 gap-md">
+                    <div class="form-group">
+                        <label class="form-label" for="addPlotName">Название</label>
+                        <input type="text" class="form-input" id="addPlotName" required placeholder="Северный">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addPlotCadastre">Кадастровый номер</label>
+                        <input type="text" class="form-input" id="addPlotCadastre" required placeholder="77:12:0000000">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addPlotArea">Площадь (га)</label>
+                        <input type="number" class="form-input" id="addPlotArea" required min="1" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addPlotForest">Тип леса</label>
+                        <select class="form-input" id="addPlotForest" required>
+                            <option value="coniferous">Хвойный</option>
+                            <option value="deciduous">Лиственный</option>
+                            <option value="mixed">Смешанный</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addPlotDistrict">Район</label>
+                        <input type="text" class="form-input" id="addPlotDistrict" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addPlotResponsible">Ответственный</label>
+                        <input type="text" class="form-input" id="addPlotResponsible">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addPlotState">Состояние</label>
+                        <select class="form-input" id="addPlotState" required>
+                            <option value="normal">Норма</option>
+                            <option value="care">Требует ухода</option>
+                            <option value="restoration">Восстановление</option>
+                            <option value="reserve">Заповедная зона</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-span-2">
+                        <label class="form-label" for="addPlotPhotoUrl">URL фото (необязательно)</label>
+                        <input type="url" class="form-input" id="addPlotPhotoUrl" placeholder="https://...">
+                    </div>
+                </div>
+                <div class="flex gap-sm flex-wrap mt-lg">
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                    <button type="button" class="btn btn-secondary" id="plotAddCancel">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

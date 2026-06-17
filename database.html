@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>База данных - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-left">
+                <a href="index.html" class="logo">ЛесХоз</a>
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Переключить тему">
+                    <span class="theme-icon theme-icon-sun">☀️</span>
+                    <span class="theme-icon theme-icon-moon">🌙</span>
+                </button>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">🏠 Главная</a></li>
+                <li class="nav-item">
+                    <a href="knowledge-base.html" class="nav-link">📚 Инструкции</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="knowledge-base.html" class="dropdown-item">Все категории</a></li>
+                        <li><a href="learning-center.html" class="dropdown-item">Учебный центр</a></li>
+                        <li><a href="knowledge-base.html#safety" class="dropdown-item">Техника безопасности</a></li>
+                        <li><a href="knowledge-base.html#tools" class="dropdown-item">Работа с инструментами</a></li>
+                        <li><a href="knowledge-base.html#reforestation" class="dropdown-item">Лесовосстановление</a></li>
+                        <li><a href="knowledge-base.html#ecology" class="dropdown-item">Экология</a></li>
+                        <li><a href="knowledge-base.html#interactive" class="dropdown-item">Интерактивные инструкции</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">👤 Личный кабинет</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html" class="dropdown-item">Профиль</a></li>
+                        <li><a href="profile-schedule.html" class="dropdown-item">График смен</a></li>
+                        <li><a href="profile-achievements.html" class="dropdown-item">Достижения</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="tools.html" class="nav-link">🛠️ Инструментарий</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="tools-registries.html" class="dropdown-item">Внутренние реестры</a></li>
+                        <li><a href="tools-documents.html" class="dropdown-item">Документы</a></li>
+                        <li><a href="tools-reports.html" class="dropdown-item">Отчеты</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="database.html" class="nav-link active">🗄️ База данных</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="database.html" class="dropdown-item active">Обзор</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section" id="databasePage">
+        <div class="container">
+            <h1 class="mb-md">База данных</h1>
+            <p class="text-secondary text-large mb-xl">Централизованное хранилище данных портала на Supabase PostgreSQL</p>
+
+            <div class="card mb-xl" id="dbKeySetup" style="display:none;">
+                <h3 class="mb-md">Подключение к проекту Supabase</h3>
+                <p class="text-secondary mb-md">
+                    Проект: <strong>afnhrintqkdgcnlqwvtn</strong>.
+                    Скопируйте <code>anon public</code> ключ из
+                    <a href="https://supabase.com/dashboard/project/afnhrintqkdgcnlqwvtn/settings/api" target="_blank" rel="noopener noreferrer">настроек API</a>
+                    и вставьте ниже (один раз).
+                </p>
+                <div class="form-group mb-md">
+                    <label class="form-label" for="dbAnonKeyInput">Anon key</label>
+                    <input type="password" id="dbAnonKeyInput" class="form-input" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+                </div>
+                <button type="button" class="btn btn-primary" id="dbSaveKeyBtn">Сохранить и подключить</button>
+            </div>
+
+            <div class="card mb-xl" id="dbStatusCard">
+                <div class="flex flex-between flex-wrap gap-md">
+                    <div>
+                        <h3 class="mb-sm">Статус подключения</h3>
+                        <p class="text-secondary mb-0" id="dbStatusText">Проверка...</p>
+                    </div>
+                    <span class="badge badge-warning" id="dbStatusBadge">—</span>
+                </div>
+            </div>
+
+            <div class="card mb-xl text-center" style="padding: var(--spacing-xl);">
+                <h2 class="mb-md">Таблицы</h2>
+                <p class="text-secondary mb-lg">Просмотр и редактирование данных в панели Supabase</p>
+                <a href="https://supabase.com/dashboard/project/afnhrintqkdgcnlqwvtn/editor" id="dbGoBtn" class="btn btn-primary btn-large" target="_blank" rel="noopener noreferrer">Перейти к базе данных</a>
+            </div>
+
+            <div class="card mb-xl">
+                <h3 class="mb-md">Таблицы в Supabase</h3>
+                <p class="text-secondary mb-md">Реестры: <code>employees</code>, <code>equipment</code>, <code>plots</code>, <code>projects</code> · Формы: <code>submissions</code> · Контент: <code>courses</code>, <code>documents</code>, <code>knowledge_*</code> · <code>schedule_shifts</code>, <code>site_settings</code></p>
+                <button type="button" class="btn btn-primary mb-md" id="dbMigrateBtn">Перенести данные с сайта в БД</button>
+                <p class="text-caption text-secondary mb-md">Кнопка отправит реестры, графики и настройки из браузера в Supabase.</p>
+                <button type="button" class="btn btn-secondary" id="dbRefreshBtn">Проверить подключение</button>
+            </div>
+
+            <div class="card">
+                <h3 class="mb-md">Полная настройка БД</h3>
+                <p class="text-secondary mb-md">Выполните SQL в Supabase SQL Editor по порядку:</p>
+                <ol class="text-secondary mb-md" style="padding-left: 1.25rem;">
+                    <li><code>001_initial_schema.sql</code></li>
+                    <li><code>003_fix_anon_access.sql</code></li>
+                    <li><code>004_submissions_readable.sql</code></li>
+                    <li><code>007_full_site_schema.sql</code></li>
+                    <li><code>008_drop_tables.sql</code> — удаляет <code>orders</code>, <code>profiles</code>, <code>user_media</code>, <code>user_preferences</code></li>
+                    <li><code>009_restore_profiles.sql</code> — восстанавливает таблицу <code>profiles</code> для личного кабинета</li>
+                    <li><code>010_profiles_rls_upsert.sql</code> — права на сохранение профиля (upsert)</li>
+                    <li><code>011_avatars_storage.sql</code> — хранилище фото профиля (bucket <code>avatars</code>)</li>
+                    <li><code>seed.sql</code></li>
+                    <li><code>seed_site_content.sql</code></li>
+                </ol>
+                <p class="text-secondary mb-0">Запуск: <code>npm run dev</code> → <code>http://localhost:3000</code></p>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

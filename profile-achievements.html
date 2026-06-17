@@ -1,0 +1,356 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Достижения - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="index.html" class="logo">ЛесХоз</a>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">🏠 Главная</a></li>
+                <li class="nav-item">
+                    <a href="knowledge-base.html" class="nav-link">📚 Инструкции</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="knowledge-base.html" class="dropdown-item">Все категории</a></li>
+                        <li><a href="knowledge-base.html#safety" class="dropdown-item">Техника безопасности</a></li>
+                        <li><a href="knowledge-base.html#tools" class="dropdown-item">Работа с инструментами</a></li>
+                        <li><a href="knowledge-base.html#reforestation" class="dropdown-item">Лесовосстановление</a></li>
+                        <li><a href="knowledge-base.html#ecology" class="dropdown-item">Экология</a></li>
+                        <li><a href="knowledge-base.html#interactive" class="dropdown-item">Интерактивные инструкции</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link active">👤 Личный кабинет</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html" class="dropdown-item">Профиль</a></li>
+                        <li><a href="profile-schedule.html" class="dropdown-item">График смен</a></li>
+                        <li><a href="profile-achievements.html" class="dropdown-item active">Достижения</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="tools.html" class="nav-link">🛠️ Инструментарий</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="tools-registries.html" class="dropdown-item">Внутренние реестры</a></li>
+                        <li><a href="tools-documents.html" class="dropdown-item">Документы</a></li>
+                        <li><a href="tools-reports.html" class="dropdown-item">Отчеты</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="database.html" class="nav-link">🗄️ База данных</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="database.html" class="dropdown-item">Обзор</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid">
+                <div class="col-span-3">
+                    <div class="sidebar">
+                        <ul class="sidebar-menu">
+                            <li class="sidebar-item">
+                                <a href="profile.html" class="sidebar-link">👤 Профиль</a>
+                            </li>
+                            <li class="sidebar-item">
+                                <a href="profile-schedule.html" class="sidebar-link">📅 График смен</a>
+                            </li>
+                            <li class="sidebar-item active">
+                                <a href="profile-achievements.html" class="sidebar-link active">🏆 Достижения</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-span-9">
+                    <h1 class="mb-xl">Личные достижения</h1>
+
+                    <!-- Фото-карточки -->
+                    <div class="grid grid-3 mb-lg" id="photoCardsGrid">
+                        <div class="photo-card" data-slot="0">
+                            <label class="photo-card-inner">
+                                <input type="file" accept="image/*" class="photo-card-input" data-slot="0">
+                                <div class="photo-card-placeholder">
+                                    <span class="photo-card-icon">📷</span>
+                                    <span class="photo-card-text">Добавить фото</span>
+                                </div>
+                                <img class="photo-card-img" alt="" style="display: none;">
+                            </label>
+                            <button class="photo-card-remove" data-slot="0" aria-label="Удалить" style="display: none;">✕</button>
+                        </div>
+                        <div class="photo-card" data-slot="1">
+                            <label class="photo-card-inner">
+                                <input type="file" accept="image/*" class="photo-card-input" data-slot="1">
+                                <div class="photo-card-placeholder">
+                                    <span class="photo-card-icon">📷</span>
+                                    <span class="photo-card-text">Добавить фото</span>
+                                </div>
+                                <img class="photo-card-img" alt="" style="display: none;">
+                            </label>
+                            <button class="photo-card-remove" data-slot="1" aria-label="Удалить" style="display: none;">✕</button>
+                        </div>
+                        <div class="photo-card" data-slot="2">
+                            <label class="photo-card-inner">
+                                <input type="file" accept="image/*" class="photo-card-input" data-slot="2">
+                                <div class="photo-card-placeholder">
+                                    <span class="photo-card-icon">📷</span>
+                                    <span class="photo-card-text">Добавить фото</span>
+                                </div>
+                                <img class="photo-card-img" alt="" style="display: none;">
+                            </label>
+                            <button class="photo-card-remove" data-slot="2" aria-label="Удалить" style="display: none;">✕</button>
+                        </div>
+                    </div>
+
+                    <!-- Награды и сертификаты -->
+                    <div class="card mb-lg">
+                        <div class="flex flex-between mb-lg" style="flex-wrap: wrap; gap: var(--spacing-md);">
+                            <h3 class="mb-0">Награды и сертификаты</h3>
+                            <label class="btn btn-primary btn-small" style="cursor: pointer; margin: 0;">
+                                📤 Загрузить грамоту или сертификат
+                                <input type="file" id="awardsUploadInput" accept="image/*,.pdf" multiple style="display: none;">
+                            </label>
+                        </div>
+                        <div class="awards-carousel-wrapper">
+                            <button class="awards-carousel-btn awards-carousel-btn-prev" id="awardsCarouselPrev" aria-label="Предыдущий" disabled>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                            </button>
+                            <div class="awards-carousel-container">
+                                <div class="awards-carousel" id="awardsCarousel">
+                                    <div class="awards-carousel-empty" id="awardsCarouselEmpty">
+                                        <span class="awards-empty-icon">📜</span>
+                                        <p>Пока нет загруженных грамот или сертификатов</p>
+                                        <p class="text-caption">Нажмите «Загрузить» и выберите изображения (JPG, PNG) или PDF</p>
+                                    </div>
+                                    <div class="awards-carousel-track" id="awardsCarouselTrack" style="display: none;"></div>
+                                </div>
+                            </div>
+                            <button class="awards-carousel-btn awards-carousel-btn-next" id="awardsCarouselNext" aria-label="Следующий" disabled>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                            </button>
+                        </div>
+                        <div class="awards-carousel-indicators" id="awardsCarouselIndicators"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+    <script>
+    (function() {
+        const STORAGE_KEY = 'userAwardsCertificates';
+        const MAX_ITEMS = 20;
+        const MAX_IMAGE_SIZE = 3 * 1024 * 1024; // 3 MB
+        const MAX_PDF_SIZE = 2 * 1024 * 1024;   // 2 MB (localStorage limit)
+
+        let awardsData = [];
+        let currentIndex = 0;
+
+        function loadAwards() {
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                awardsData = stored ? JSON.parse(stored) : [];
+            } catch (e) { awardsData = []; }
+        }
+
+        function saveAwards() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(awardsData));
+        }
+
+        function renderCarousel() {
+            const track = document.getElementById('awardsCarouselTrack');
+            const empty = document.getElementById('awardsCarouselEmpty');
+            const prevBtn = document.getElementById('awardsCarouselPrev');
+            const nextBtn = document.getElementById('awardsCarouselNext');
+            const indicators = document.getElementById('awardsCarouselIndicators');
+
+            if (awardsData.length === 0) {
+                empty.style.display = 'flex';
+                track.style.display = 'none';
+                track.innerHTML = '';
+                prevBtn.disabled = true;
+                nextBtn.disabled = true;
+                indicators.innerHTML = '';
+                return;
+            }
+
+            empty.style.display = 'none';
+            track.style.display = 'flex';
+            track.innerHTML = awardsData.map((item, i) => {
+                const isPdf = item.type === 'pdf';
+                const content = isPdf
+                    ? `<div class="awards-slide-pdf"><span class="awards-pdf-icon">📄</span><p>${(item.name || 'Документ PDF').replace(/</g, '&lt;')}</p><a href="${item.data}" target="_blank" class="btn btn-small btn-secondary mt-sm">Открыть</a></div>`
+                    : `<img src="${item.data}" alt="${(item.name || 'Сертификат').replace(/"/g, '&quot;')}" class="awards-slide-img">`;
+                return `<div class="awards-slide" data-index="${i}"><button class="awards-slide-delete" data-index="${i}" aria-label="Удалить" title="Удалить">✕</button>${content}</div>`;
+            }).join('');
+            track.querySelectorAll('.awards-slide-delete').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const idx = parseInt(this.dataset.index);
+                    awardsData.splice(idx, 1);
+                    saveAwards();
+                    currentIndex = Math.min(currentIndex, Math.max(0, awardsData.length - 1));
+                    renderCarousel();
+                });
+            });
+
+            prevBtn.disabled = currentIndex <= 0;
+            nextBtn.disabled = currentIndex >= awardsData.length - 1;
+            goToSlide(currentIndex);
+
+            indicators.innerHTML = awardsData.map((_, i) =>
+                `<button class="awards-indicator ${i === currentIndex ? 'active' : ''}" data-index="${i}" aria-label="Слайд ${i + 1}"></button>`
+            ).join('');
+            indicators.querySelectorAll('.awards-indicator').forEach(btn => {
+                btn.addEventListener('click', () => goToSlide(parseInt(btn.dataset.index)));
+            });
+        }
+
+        function goToSlide(index) {
+            if (awardsData.length === 0) return;
+            currentIndex = Math.max(0, Math.min(index, awardsData.length - 1));
+            const track = document.getElementById('awardsCarouselTrack');
+            if (track) track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            document.querySelectorAll('.awards-indicator').forEach((el, i) => el.classList.toggle('active', i === currentIndex));
+            document.getElementById('awardsCarouselPrev').disabled = currentIndex <= 0;
+            document.getElementById('awardsCarouselNext').disabled = currentIndex >= awardsData.length - 1;
+        }
+
+        function addAward(file) {
+            return new Promise((resolve, reject) => {
+                if (awardsData.length >= MAX_ITEMS) {
+                    reject('Достигнут лимит загрузок (' + MAX_ITEMS + ')');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function() {
+                    const isPdf = file.type === 'application/pdf';
+                    if (isPdf && file.size > MAX_PDF_SIZE) {
+                        reject('PDF не должен превышать 2 МБ');
+                        return;
+                    }
+                    if (!isPdf && file.size > MAX_IMAGE_SIZE) {
+                        reject('Изображение не должно превышать 3 МБ');
+                        return;
+                    }
+                    awardsData.push({
+                        data: reader.result,
+                        name: file.name,
+                        type: isPdf ? 'pdf' : 'image'
+                    });
+                    saveAwards();
+                    renderCarousel();
+                    resolve();
+                };
+                reader.onerror = () => reject('Ошибка чтения файла');
+                if (file.type === 'application/pdf') reader.readAsDataURL(file);
+                else reader.readAsDataURL(file);
+            });
+        }
+
+        document.getElementById('awardsUploadInput').addEventListener('change', function() {
+            const files = Array.from(this.files || []);
+            const valid = files.filter(f => f.type.startsWith('image/') || f.type === 'application/pdf');
+            if (valid.length === 0 && files.length > 0) {
+                if (typeof showNotification === 'function') showNotification('Поддерживаются только изображения (JPG, PNG) и PDF', 'warning');
+                return;
+            }
+            Promise.all(valid.map(f => addAward(f))).then(() => {
+                if (typeof showNotification === 'function') showNotification('Загружено: ' + valid.length, 'success');
+            }).catch(err => {
+                if (typeof showNotification === 'function') showNotification(err, 'error');
+            });
+            this.value = '';
+        });
+
+        document.getElementById('awardsCarouselPrev').addEventListener('click', () => goToSlide(currentIndex - 1));
+        document.getElementById('awardsCarouselNext').addEventListener('click', () => goToSlide(currentIndex + 1));
+
+        loadAwards();
+        renderCarousel();
+    })();
+
+    // Фото-карточки
+    (function() {
+        const STORAGE_KEY = 'userPhotoCards';
+        const slots = { 0: null, 1: null, 2: null };
+
+        function loadPhotos() {
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                const data = stored ? JSON.parse(stored) : {};
+                Object.assign(slots, data);
+            } catch (e) {}
+        }
+
+        function savePhotos() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(slots));
+        }
+
+        function renderSlot(idx) {
+            const card = document.querySelector('.photo-card[data-slot="' + idx + '"]');
+            if (!card) return;
+            const placeholder = card.querySelector('.photo-card-placeholder');
+            const img = card.querySelector('.photo-card-img');
+            const removeBtn = card.querySelector('.photo-card-remove');
+            if (slots[idx]) {
+                placeholder.style.display = 'none';
+                img.src = slots[idx];
+                img.style.display = 'block';
+                removeBtn.style.display = 'flex';
+            } else {
+                placeholder.style.display = 'flex';
+                img.style.display = 'none';
+                img.src = '';
+                removeBtn.style.display = 'none';
+            }
+        }
+
+        document.querySelectorAll('.photo-card-input').forEach(input => {
+            input.addEventListener('change', function() {
+                const idx = parseInt(this.dataset.slot);
+                const file = this.files[0];
+                if (!file || !file.type.startsWith('image/')) return;
+                const reader = new FileReader();
+                reader.onload = function() {
+                    slots[idx] = reader.result;
+                    savePhotos();
+                    renderSlot(idx);
+                };
+                reader.readAsDataURL(file);
+                this.value = '';
+            });
+        });
+
+        document.querySelectorAll('.photo-card-remove').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const idx = parseInt(this.dataset.slot);
+                slots[idx] = null;
+                savePhotos();
+                renderSlot(idx);
+            });
+        });
+
+        loadPhotos();
+        [0, 1, 2].forEach(renderSlot);
+    })();
+    </script>
+</body>
+</html>

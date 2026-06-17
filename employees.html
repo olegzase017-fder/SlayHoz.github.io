@@ -1,0 +1,226 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сотрудники - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-left">
+                <a href="index.html" class="logo">ЛесХоз</a>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Главная</a></li>
+                <li><a href="employees.html" class="nav-link active">Сотрудники</a></li>
+                <li><a href="documents.html" class="nav-link">Документы</a></li>
+                <li><a href="reports.html" class="nav-link">Отчеты</a></li>
+                <li><a href="settings.html" class="nav-link">Настройки</a></li>
+                <li><a href="database.html" class="nav-link">База данных</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <div class="flex flex-between mb-xl">
+                <div>
+                    <h1>Сотрудники</h1>
+                    <p class="text-secondary">Команда ЛесХоз - 45 специалистов</p>
+                </div>
+                <div class="flex gap-sm">
+                    <input type="text" class="form-input" placeholder="Поиск сотрудников..." style="width: 300px;">
+                    <button class="btn btn-primary">Добавить сотрудника</button>
+                </div>
+            </div>
+
+            <!-- Отделы -->
+            <div class="card mb-lg">
+                <div class="flex gap-md flex-center">
+                    <button class="btn btn-ghost active-filter">Все отделы</button>
+                    <button class="btn btn-ghost">Лесное хозяйство</button>
+                    <button class="btn btn-ghost">Экология</button>
+                    <button class="btn btn-ghost">Администрация</button>
+                    <button class="btn btn-ghost">Технический отдел</button>
+                </div>
+            </div>
+
+            <!-- Список сотрудников -->
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="flex gap-md mb-md">
+                        <div style="width: 60px; height: 60px; border-radius: var(--radius-full); background: linear-gradient(135deg, var(--color-forest-deep), var(--color-forest-medium)); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 24px;">
+                            ИП
+                        </div>
+                        <div>
+                            <h4>Иванов Петр</h4>
+                            <p class="text-caption">Руководитель отдела</p>
+                        </div>
+                    </div>
+                    <p class="text-secondary text-small mb-md">
+                        Лесное хозяйство
+                    </p>
+                    <div class="flex flex-column gap-xs">
+                        <span class="text-small">📧 petr.ivanov@leshoz.ru</span>
+                        <span class="text-small">📱 +7 (999) 123-45-67</span>
+                    </div>
+                    <button class="btn btn-secondary btn-small mt-md" style="width: 100%;">Профиль</button>
+                </div>
+
+                <div class="card">
+                    <div class="flex gap-md mb-md">
+                        <div style="width: 60px; height: 60px; border-radius: var(--radius-full); background: linear-gradient(135deg, var(--color-forest-deep), var(--color-forest-medium)); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 24px;">
+                            СМ
+                        </div>
+                        <div>
+                            <h4>Сидорова Мария</h4>
+                            <p class="text-caption">Эколог</p>
+                        </div>
+                    </div>
+                    <p class="text-secondary text-small mb-md">
+                        Экология
+                    </p>
+                    <div class="flex flex-column gap-xs">
+                        <span class="text-small">📧 maria.sidorova@leshoz.ru</span>
+                        <span class="text-small">📱 +7 (999) 234-56-78</span>
+                    </div>
+                    <button class="btn btn-secondary btn-small mt-md" style="width: 100%;">Профиль</button>
+                </div>
+
+                <div class="card">
+                    <div class="flex gap-md mb-md">
+                        <div style="width: 60px; height: 60px; border-radius: var(--radius-full); background: linear-gradient(135deg, var(--color-forest-deep), var(--color-forest-medium)); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 24px;">
+                            КА
+                        </div>
+                        <div>
+                            <h4>Козлов Алексей</h4>
+                            <p class="text-caption">Лесник</p>
+                        </div>
+                    </div>
+                    <p class="text-secondary text-small mb-md">
+                        Лесное хозяйство
+                    </p>
+                    <div class="flex flex-column gap-xs">
+                        <span class="text-small">📧 alexey.kozlov@leshoz.ru</span>
+                        <span class="text-small">📱 +7 (999) 345-67-89</span>
+                    </div>
+                    <button class="btn btn-secondary btn-small mt-md" style="width: 100%;">Профиль</button>
+                </div>
+
+                <div class="card">
+                    <div class="flex gap-md mb-md">
+                        <div style="width: 60px; height: 60px; border-radius: var(--radius-full); background: linear-gradient(135deg, var(--color-forest-deep), var(--color-forest-medium)); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 24px;">
+                            ВН
+                        </div>
+                        <div>
+                            <h4>Волкова Наталья</h4>
+                            <p class="text-caption">Бухгалтер</p>
+                        </div>
+                    </div>
+                    <p class="text-secondary text-small mb-md">
+                        Администрация
+                    </p>
+                    <div class="flex flex-column gap-xs">
+                        <span class="text-small">📧 natalya.volkova@leshoz.ru</span>
+                        <span class="text-small">📱 +7 (999) 456-78-90</span>
+                    </div>
+                    <button class="btn btn-secondary btn-small mt-md" style="width: 100%;">Профиль</button>
+                </div>
+
+                <div class="card">
+                    <div class="flex gap-md mb-md">
+                        <div style="width: 60px; height: 60px; border-radius: var(--radius-full); background: linear-gradient(135deg, var(--color-forest-deep), var(--color-forest-medium)); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 24px;">
+                            МД
+                        </div>
+                        <div>
+                            <h4>Морозов Дмитрий</h4>
+                            <p class="text-caption">Инженер</p>
+                        </div>
+                    </div>
+                    <p class="text-secondary text-small mb-md">
+                        Технический отдел
+                    </p>
+                    <div class="flex flex-column gap-xs">
+                        <span class="text-small">📧 dmitry.morozov@leshoz.ru</span>
+                        <span class="text-small">📱 +7 (999) 567-89-01</span>
+                    </div>
+                    <button class="btn btn-secondary btn-small mt-md" style="width: 100%;">Профиль</button>
+                </div>
+
+                <div class="card">
+                    <div class="flex gap-md mb-md">
+                        <div style="width: 60px; height: 60px; border-radius: var(--radius-full); background: linear-gradient(135deg, var(--color-forest-deep), var(--color-forest-medium)); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 24px;">
+                            ОЕ
+                        </div>
+                        <div>
+                            <h4>Орлова Елена</h4>
+                            <p class="text-caption">Эколог</p>
+                        </div>
+                    </div>
+                    <p class="text-secondary text-small mb-md">
+                        Экология
+                    </p>
+                    <div class="flex flex-column gap-xs">
+                        <span class="text-small">📧 elena.orlova@leshoz.ru</span>
+                        <span class="text-small">📱 +7 (999) 678-90-12</span>
+                    </div>
+                    <button class="btn btn-secondary btn-small mt-md" style="width: 100%;">Профиль</button>
+                </div>
+            </div>
+
+            <!-- Организационная структура -->
+            <div class="mt-xl">
+                <h2 class="mb-lg">Организационная структура</h2>
+                <div class="card">
+                    <div class="grid grid-4">
+                        <div>
+                            <h4 class="mb-md">Лесное хозяйство</h4>
+                            <div class="flex flex-column gap-xs">
+                                <span class="text-small">• Иванов Петр (Руководитель)</span>
+                                <span class="text-small">• Козлов Алексей</span>
+                                <span class="text-small">• Семенов Игорь</span>
+                                <span class="text-small">• 12 сотрудников</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="mb-md">Экология</h4>
+                            <div class="flex flex-column gap-xs">
+                                <span class="text-small">• Сидорова Мария</span>
+                                <span class="text-small">• Орлова Елена</span>
+                                <span class="text-small">• 8 сотрудников</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="mb-md">Администрация</h4>
+                            <div class="flex flex-column gap-xs">
+                                <span class="text-small">• Волкова Наталья</span>
+                                <span class="text-small">• Петров Сергей</span>
+                                <span class="text-small">• 15 сотрудников</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="mb-md">Технический отдел</h4>
+                            <div class="flex flex-column gap-xs">
+                                <span class="text-small">• Морозов Дмитрий</span>
+                                <span class="text-small">• 10 сотрудников</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

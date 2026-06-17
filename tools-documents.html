@@ -1,0 +1,197 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Документы - ЛесХоз</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="index.html" class="logo">ЛесХоз</a>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">🏠 Главная</a></li>
+                <li class="nav-item">
+                    <a href="knowledge-base.html" class="nav-link">📚 Инструкции</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="knowledge-base.html" class="dropdown-item">Все категории</a></li>
+                        <li><a href="knowledge-base.html#safety" class="dropdown-item">Техника безопасности</a></li>
+                        <li><a href="knowledge-base.html#tools" class="dropdown-item">Работа с инструментами</a></li>
+                        <li><a href="knowledge-base.html#reforestation" class="dropdown-item">Лесовосстановление</a></li>
+                        <li><a href="knowledge-base.html#ecology" class="dropdown-item">Экология</a></li>
+                        <li><a href="knowledge-base.html#interactive" class="dropdown-item">Интерактивные инструкции</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">👤 Личный кабинет</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html" class="dropdown-item">Профиль</a></li>
+                        <li><a href="profile-schedule.html" class="dropdown-item">График смен</a></li>
+                        <li><a href="profile-achievements.html" class="dropdown-item">Достижения</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="tools.html" class="nav-link active">🛠️ Инструментарий</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="tools-registries.html" class="dropdown-item">Внутренние реестры</a></li>
+                        <li><a href="tools-documents.html" class="dropdown-item active">Документы</a></li>
+                        <li><a href="tools-reports.html" class="dropdown-item">Отчеты</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="database.html" class="nav-link">🗄️ База данных</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="database.html" class="dropdown-item">Обзор</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section" id="documentsPage">
+        <div class="container">
+            <div class="flex flex-between mb-xl flex-wrap gap-md">
+                <div>
+                    <h1>Документы</h1>
+                    <p class="text-secondary">Хранилище документов и регламентов</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-large" id="uploadDocumentBtn">Загрузить документ</button>
+            </div>
+
+            <!-- Поиск, фильтр и сортировка -->
+            <div class="card mb-lg documents-toolbar">
+                <div class="grid">
+                    <div class="col-span-5">
+                        <div class="documents-search-wrap">
+                            <input type="text" class="form-input documents-search-input" id="documentsSearch" placeholder="Поиск по названию, описанию или файлу..." aria-label="Поиск документов" autocomplete="off">
+                            <button type="button" class="documents-search-clear" id="documentsSearchClear" aria-label="Очистить поиск" hidden>&times;</button>
+                        </div>
+                    </div>
+                    <div class="col-span-3">
+                        <select class="form-select" id="documentsCategoryFilter" aria-label="Категория">
+                            <option value="">Все категории</option>
+                        </select>
+                    </div>
+                    <div class="col-span-4">
+                        <select class="form-select" id="documentsSort" aria-label="Сортировка">
+                            <option value="date-desc">Сначала новые</option>
+                            <option value="date-asc">Сначала старые</option>
+                            <option value="name-asc">По названию (А–Я)</option>
+                            <option value="name-desc">По названию (Я–А)</option>
+                            <option value="size-desc">По размеру (крупные)</option>
+                            <option value="size-asc">По размеру (мелкие)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Категории -->
+            <div class="grid grid-4 mb-xl" id="documentCategoriesGrid">
+                <p class="text-secondary text-small col-span-4">Загрузка категорий…</p>
+            </div>
+
+            <div class="grid">
+                <div class="col-span-8">
+                    <div class="flex flex-between mb-md align-items-center flex-wrap gap-sm">
+                        <h3 id="documentsListTitle">Все документы</h3>
+                        <span class="text-caption text-secondary" id="documentsResultCount"></span>
+                    </div>
+                    <div id="documentsListContainer">
+                        <p class="text-secondary text-small">Загрузка документов…</p>
+                    </div>
+                </div>
+
+                <div class="col-span-4">
+                    <div class="card mb-md">
+                        <h4 class="mb-md">Быстрый доступ</h4>
+                        <div class="flex flex-column gap-sm" id="documentsQuickFilters">
+                            <button type="button" class="btn btn-secondary documents-quick-btn active-filter" data-quick="all">📂 Все документы</button>
+                            <button type="button" class="btn btn-secondary documents-quick-btn" data-quick="mine">📋 Мои загрузки</button>
+                            <button type="button" class="btn btn-secondary documents-quick-btn" data-quick="recent">📤 Недавно загруженные</button>
+                            <button type="button" class="btn btn-secondary documents-quick-btn" data-quick="favorites">⭐ Избранное</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4 class="mb-md">Статистика</h4>
+                        <div class="flex flex-column gap-md" id="documentsStats">
+                            <div class="flex flex-between mb-xs">
+                                <span class="text-secondary">Всего документов</span>
+                                <strong id="documentsStatTotal">—</strong>
+                            </div>
+                            <div class="flex flex-between mb-xs">
+                                <span class="text-secondary">С файлами</span>
+                                <strong id="documentsStatFiles">—</strong>
+                            </div>
+                            <div class="flex flex-between mb-xs">
+                                <span class="text-secondary">За этот месяц</span>
+                                <strong id="documentsStatMonth">—</strong>
+                            </div>
+                            <div class="flex flex-between">
+                                <span class="text-secondary">Общий объём</span>
+                                <strong id="documentsStatSize">—</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно загрузки -->
+    <div class="modal" id="uploadDocumentModal" style="display: none;" aria-hidden="true">
+        <div class="modal-content documents-upload-modal">
+            <div class="flex flex-between mb-lg">
+                <h2>Загрузить документ</h2>
+                <button type="button" class="day-info-close" id="uploadDocumentModalClose" aria-label="Закрыть">×</button>
+            </div>
+            <form id="uploadDocumentForm">
+                <div class="form-group mb-md">
+                    <label class="form-label" for="documentFileInput">Файл</label>
+                    <input type="file" class="form-input" id="documentFileInput" required
+                        accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip,image/jpeg,image/png,image/webp">
+                    <p class="text-caption text-secondary mt-xs" id="documentFileHint">PDF, Word, Excel, изображения — до 20 МБ</p>
+                </div>
+                <div class="form-group mb-md">
+                    <label class="form-label" for="documentTitleInput">Название</label>
+                    <input type="text" class="form-input" id="documentTitleInput" placeholder="Название документа" required>
+                </div>
+                <div class="form-group mb-md">
+                    <label class="form-label" for="documentCategoryInput">Категория</label>
+                    <select class="form-select" id="documentCategoryInput" required></select>
+                </div>
+                <div class="form-group mb-md">
+                    <label class="form-label" for="documentDescriptionInput">Описание</label>
+                    <textarea class="form-textarea" id="documentDescriptionInput" rows="3" placeholder="Краткое описание (необязательно)"></textarea>
+                </div>
+                <div class="form-group mb-md">
+                    <label class="form-label" for="documentBadgeInput">Метка</label>
+                    <select class="form-select" id="documentBadgeInput">
+                        <option value="">Без метки</option>
+                        <option value="Важный">Важный</option>
+                        <option value="Актуальный">Актуальный</option>
+                        <option value="Архив">Архив</option>
+                    </select>
+                </div>
+                <div class="flex gap-sm justify-end">
+                    <button type="button" class="btn btn-ghost" id="uploadDocumentCancel">Отмена</button>
+                    <button type="submit" class="btn btn-primary" id="uploadDocumentSubmit">Загрузить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <input type="file" id="documentFilePicker" hidden accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip,image/jpeg,image/png,image/webp">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
